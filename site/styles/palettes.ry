@@ -1,0 +1,59 @@
+# Les quatre écrans. Une palette donne les couleurs et la matière (bords,
+# relief, halo, balayage) ; elle vaut pour tout le site quand son bouton est
+# coché, ou pour un seul élément avec la classe `p-...`.
+
+_vert = {
+  color_scheme: "dark"
+  "--fond": "#030a05" "--fond2": "#07150b" "--encre": "#b4f5c5" "--doux": "#74bd88" "--vif": "#3dff7c" "--alt": "#c9ffd8" "--trait": "#1d5a31" "--sur": "#021006"
+  "--bord": "1px solid #1d5a31"
+  "--relief": "inset 0 0 1.5rem rgb(61 255 124 / .05)"
+  "--barre": "#07150b" "--barre-encre": "#3dff7c"
+  "--halo": "0 0 .35em rgb(61 255 124 / .45)"
+  "--lignes": ".26" "--coin": "none"
+}
+
+_ambre = {
+  color_scheme: "dark"
+  "--fond": "#0c0600" "--fond2": "#1a0e00" "--encre": "#ffd596" "--doux": "#cf9446" "--vif": "#ffb000" "--alt": "#ffe6b8" "--trait": "#694100" "--sur": "#140a00"
+  "--bord": "3px double #8a5600"
+  "--relief": "inset 0 0 1.5rem rgb(255 176 0 / .06)"
+  "--barre": "#1a0e00" "--barre-encre": "#ffb000"
+  "--halo": "0 0 .4em rgb(255 150 0 / .5)"
+  "--lignes": ".24" "--coin": "none"
+}
+
+_unix = {
+  color_scheme: "light"
+  "--fond": "#a9bbc0" "--fond2": "#dbe0df" "--encre": "#10191c" "--doux": "#2f4046" "--vif": "#7a1f4e" "--alt": "#1b4f63" "--trait": "#5f7177" "--sur": "#ffffff"
+  "--bord": "2px outset #f3f6f5"
+  "--relief": "1px 1px 0 1px #38474c"
+  "--barre": "#7a1f4e" "--barre-encre": "#ffffff"
+  "--halo": "none"
+  "--lignes": "0" "--coin": "none"
+}
+
+_pixel = {
+  color_scheme: "dark"
+  "--fond": "#15122f" "--fond2": "#241e4e" "--encre": "#f3eeff" "--doux": "#b9aee6" "--vif": "#ffd23f" "--alt": "#ff7aa2" "--trait": "#5a4da6" "--sur": "#15122f"
+  "--bord": "4px solid #5a4da6"
+  "--relief": "none"
+  "--barre": "#5a4da6" "--barre-encre": "#ffffff"
+  "--halo": "none"
+  "--lignes": ".12"
+  "--coin": "polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px))"
+}
+
+palettes = {vert: _vert ambre: _ambre unix: _unix pixel: _pixel}
+
+# Une couleur déclarée au navigateur : le changement d'écran devient un fondu.
+fn _couleur(nom) = ["@property --{nom}" {syntax: "\"<color>\"" inherits: "true" initial_value: _vert["--{nom}"]}]
+_couleurs = ["fond" "fond2" "encre" "doux" "vif" "alt" "trait" "sur"]
+
+regles = {
+  ..from_entries(_couleurs.map(_couleur))
+  ":root, .p-vert": _vert
+  "html:has(#phos-ambre:checked), .p-ambre": _ambre
+  "html:has(#phos-unix:checked), .p-unix": _unix
+  "html:has(#phos-pixel:checked), .p-pixel": _pixel
+  html: {transition: _couleurs.map(fn(c) = "--{c} .7s linear").join(", ")}
+}

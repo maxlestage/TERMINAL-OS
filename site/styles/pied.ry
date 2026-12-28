@@ -1,0 +1,38 @@
+# Le pied : l'arborescence du site, le nom en grand, puis l'écran s'éteint.
+
+regles = {
+  ".pied": {position: "relative" border_top: "var(--bord)" background: "var(--fond2)" padding_top: "2.5rem" overflow: "clip"}
+  ".pied-invite": {font: "400 1.0625rem/1.5 var(--ecran)" color: "var(--vif)" margin_bottom: "1.25rem" white_space: "nowrap"}
+  ".arbre": {display: "grid" grid_template_columns: "repeat(2, minmax(0, 1fr))" gap: "1.75rem .75rem"}
+  ".dossier": {
+    "& h2": {font: "400 min(1.0625rem, 4.1vw)/1.3 var(--ecran)" white_space: "nowrap" color: "var(--vif)"}
+    "& li": {position: "relative" padding_left: "1.6rem"}
+    # Les branches de `tree`, dessinées au trait.
+    "& li::before": {content: "\"\"" position: "absolute" left: ".5rem" top: 0 bottom: 0 border_left: "1px solid var(--doux)"}
+    "& li::after": {content: "\"\"" position: "absolute" left: ".5rem" top: "50%" width: ".7rem" border_top: "1px solid var(--doux)"}
+    "& li:last-child::before": {bottom: "auto" height: "50%"}
+    "& a": {display: "flex" align_items: "center" min_height: "44px" padding_block: ".3rem" font_size: ".9375rem" line_height: 1.3 text_decoration: "none" transition: "color .2s, translate .2s steps(3)" "&:active": {translate: "4px 0"}}
+  }
+  "@media (hover: hover)": {".dossier a:hover": {color: "var(--vif)" translate: "4px 0" text_decoration: "underline"}}
+  "@media (min-width: 40rem)": {".arbre": {grid_template_columns: "repeat(3, minmax(0, 1fr))" gap: "2rem 1.5rem"}}
+  "@media (min-width: 64rem)": {".arbre": {grid_template_columns: "repeat(6, minmax(0, auto))" justify_content: "space-between"}}
+
+  ".geant": {
+    margin_top: "3rem" font: "400 min(calc((100vw - 2 * var(--marge)) / 4.1), 18rem)/.95 var(--titre)" color: "var(--vif)" text_shadow: "var(--halo)"
+    "& > span": {display: "block" white_space: "nowrap"}
+    "& .l": {display: "inline-block"}
+  }
+  "@media (min-width: 64rem) ": {".geant": {display: "flex" gap: ".35em" font_size: "min(17.5vw, 13rem)"}}
+
+  ".arret": {margin_top: "1.5rem" font: "400 1rem/1.6 var(--ecran)" color: "var(--doux)" "& li::before": {content: "\"[ OK ] \"" color: "var(--vif)"}}
+  ".pied-bas": {display: "grid" gap: ".5rem" justify_items: "start" padding_block: "1.5rem 2rem" font_size: ".9375rem" "& .bouton": {margin_top: ".75rem"}}
+  ".extinction": {display: "grid" place_items: "center" height: "5rem" background: "#000" "& i": {width: "70%" height: "2px" background: "#fff" box_shadow: "0 0 14px 2px #fff"}}
+
+  "@supports (animation-timeline: view())     ": {
+    ".geant .l": {animation: "phosphore linear both" animation_timeline: "view()" animation_range: "entry calc(var(--i) * 8%) cover calc(18% + var(--i) * 2%)"}
+    ".tape": {display: "inline-block" vertical_align: "bottom" animation: "ligne steps(14) both" animation_timeline: "view()" animation_range: "entry 0% cover 25%"}
+    ".arret li": {animation: "ligne steps(24) both" animation_timeline: "view()" animation_range: "entry 0% cover 8%"}
+    ".extinction i": {animation: "eteint linear both" animation_timeline: "view()" animation_range: "entry 10% contain 0%"}
+  }
+  "@keyframes eteint": {from: {scale: "1.4 1" opacity: 1} "85%": {scale: ".04 1" opacity: 1} to: {scale: ".02 1" opacity: ".25"}}
+}

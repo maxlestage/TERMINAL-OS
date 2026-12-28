@@ -1,0 +1,87 @@
+# Le site de TERMINAL OS, écrit en RYTHME et servi par FACILE.
+#   facile dev site             http://localhost:3000
+#   rythme site/exporter.ry     les fichiers pour GitHub Pages, dans dist/
+
+use langues
+use style
+use accueil
+use pages
+
+chemins = ["/" "/documentation" "/compatibilite" "/faq" "/changelog" "/confidentialite" "/credits"]
+
+fn _page("/" langue) = accueil.accueil(langue)
+fn _page("/documentation" langue) = pages.documentation(langue)
+fn _page("/compatibilite" langue) = pages.compatibilite(langue)
+fn _page("/faq" langue) = pages.faq(langue)
+fn _page("/changelog" langue) = pages.changelog(langue)
+fn _page("/confidentialite" langue) = pages.confidentialite(langue)
+fn _page(_ langue) = pages.credits(langue)
+
+fn _robots(req) = "User-agent: *\nAllow: /\nSitemap: {langues.absolu("/sitemap.xml")}\n"
+
+fn _plan(req) = do
+  adresses = chemins.flat_map(fn(c) = langues.codes.map(fn(l) = "<url><loc>{langues.absolu(langues.lien(l c))}</loc></url>"))
+  "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{adresses.join("\n")}\n</urlset>\n"
+    |> with_header("content-type" "application/xml")
+end
+
+fn _feuille(req) = style.feuille |> with_header("content-type" "text/css; charset=utf-8")
+
+## L'application installée, dans une langue.
+fn _application(langue) = do
+  t = langues.textes(langue)
+  {
+    id: "/"
+    name: "TERMINAL OS"
+    short_name: "TERMINAL"
+    description: t.description
+    lang: langue
+    dir: "ltr"
+    start_url: langues.lien(langue "/")
+    scope: "/"
+    display: "standalone"
+    orientation: "any"
+    background_color: "#030a05"
+    theme_color: "#030a05"
+    categories: ["developer" "personalization" "utilities"]
+    icons: [
+      {src: "/static/img/icone-192.png" sizes: "192x192" type: "image/png" purpose: "any"}
+      {src: "/static/img/icone-512.png" sizes: "512x512" type: "image/png" purpose: "any"}
+      {src: "/static/img/icone-masque-512.png" sizes: "512x512" type: "image/png" purpose: "maskable"}
+      {src: "/static/img/icone-pomme.png" sizes: "180x180" type: "image/png" purpose: "any"}
+    ]
+    shortcuts: [
+      {name: t.pied_shell url: langues.lien(langue "/") + "#shell"}
+      {name: t.pied_widgets url: langues.lien(langue "/") + "#widgets"}
+      {name: t.pied_guide url: langues.lien(langue "/documentation")}
+    ]
+    screenshots: [
+      {src: "/static/img/telephone-{langue}.png" sizes: "780x1688" type: "image/png" form_factor: "narrow" label: t.accroche}
+      {src: "/static/img/ordinateur-{langue}.png" sizes: "1280x800" type: "image/png" form_factor: "wide" label: t.accroche}
+    ]
+  }
+end
+
+fn _manifeste(langue) = fn(req) = json(_application(langue)) |> with_header("content-type" "application/manifest+json")
+
+fn _routes(depart) = fold(cartesian_product(langues.codes chemins) depart fn(a [langue chemin]) = a |> on_get(langues.lien(langue chemin) fn(req) = _page(chemin langue)))
+
+# Gardées à l'installation : toutes les pages, pour lire le site sans réseau.
+_pages_gardees = cartesian_product(langues.codes chemins).map(fn([l c]) = langues.lien(l c)) |> filter(fn(a) = a != "/")
+
+_routes(app("TERMINAL OS"))
+  |> settings({lang: "fr"})
+  |> on_get("/robots.txt" _robots)
+  |> on_get("/sitemap.xml" _plan)
+  |> on_get(style.adresse _feuille)
+  |> on_get("/en/manifest.webmanifest" _manifeste("en"))
+  |> on_get("/es/manifest.webmanifest" _manifeste("es"))
+  |> on_get("/hors-ligne" fn(req) = pages.hors_ligne())
+  |> not_found(fn(req) = pages.perdue())
+  |> pwa({
+    .._application("fr")
+    offline: "/hors-ligne"
+    precache: _pages_gardees + [style.adresse "/static/img/icone.svg" "/static/fonts/workbench.woff2" "/static/fonts/departure-mono.woff2" "/static/fonts/plex-mono.woff2" "/static/fonts/plex-mono-600.woff2"]
+  })
+  |> assets("/static" "public")
+  |> middleware(mw.shield())

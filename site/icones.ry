@@ -1,0 +1,352 @@
+# Les dessins du site, au pixel : une grille de texte devient un tracé SVG.
+#   `#` la couleur du trait, `o` la seconde couleur, `.` rien.
+
+# Les suites de pixels d'une même lettre, sur une ligne : [début longueur].
+fn _suites(ligne lettre) = do
+  suites = []
+  for [x c] in enumerate(chars(ligne)) do
+    if c == lettre then
+      if len(suites) > 0 and suites[-1][0] + suites[-1][1] == x then suites = push(take(suites len(suites) - 1) [suites[-1][0] suites[-1][1] + 1])
+      else suites = push(suites [x 1])
+    end
+  end
+  suites
+end
+
+fn _trace(dessin lettre) = enumerate(dessin).flat_map(fn([y ligne]) = _suites(ligne lettre).map(fn([x n]) = "M{x} {y}h{n}v1h-{n}z")).join("")
+
+## Le tracé des deux couleurs d'un dessin, pour un îlot : [largeur hauteur trait second].
+fn trace(dessin) = [len(dessin[0]) len(dessin) _trace(dessin "#") _trace(dessin "o")]
+
+## Un dessin en SVG. `classe` lui donne sa taille.
+fn pixel(dessin classe) = do
+  [l h a b] = trace(dessin)
+  raw("<svg class=\"px {classe}\" viewBox=\"0 0 {l} {h}\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"{a}\"/><path class=\"px2\" d=\"{b}\"/></svg>")
+end
+
+terminal = [
+  "............"
+  "############"
+  "#..........#"
+  "#.o........#"
+  "#..o.......#"
+  "#...o......#"
+  "#..o.......#"
+  "#.o..ooo...#"
+  "#..........#"
+  "############"
+  "............"
+  "............"
+]
+
+git = [
+  "............"
+  "..###......."
+  "..#o#......."
+  "..###..###.."
+  "...#...#o#.."
+  "...#...###.."
+  "...#....#..."
+  "...#####...."
+  "...#........"
+  "..###......."
+  "..#o#......."
+  "..###......."
+]
+
+fichiers = [
+  "............"
+  ".####......."
+  "#....#......"
+  "#.....#####."
+  "#..........#"
+  "#.oooooooo.#"
+  "#..........#"
+  "#.ooooo....#"
+  "#..........#"
+  "############"
+  "............"
+  "............"
+]
+
+ssh = [
+  "............"
+  "...####....."
+  "..#....#...."
+  "..#....#...."
+  "..#....#...."
+  ".##########."
+  ".#........#."
+  ".#...oo...#."
+  ".#...oo...#."
+  ".#....o...#."
+  ".##########."
+  "............"
+]
+
+moniteur = [
+  "............"
+  "############"
+  "#..........#"
+  "#.....o....#"
+  "#.....oo...#"
+  "#.oo.o.o.oo#"
+  "#...oo.oo..#"
+  "#..........#"
+  "############"
+  "....####...."
+  "..########.."
+  "............"
+]
+
+courrier = [
+  "............"
+  "............"
+  "############"
+  "##........##"
+  "#.#......#.#"
+  "#..#....#..#"
+  "#...#oo#...#"
+  "#....##....#"
+  "#..........#"
+  "############"
+  "............"
+  "............"
+]
+
+calendrier = [
+  "..#......#.."
+  "..#......#.."
+  "############"
+  "############"
+  "#..........#"
+  "#.oo.oo.oo.#"
+  "#..........#"
+  "#.oo.oo.##.#"
+  "#..........#"
+  "#.oo.oo....#"
+  "############"
+  "............"
+]
+
+notes = [
+  ".########..."
+  ".#......##.."
+  ".#......###."
+  ".#........#."
+  ".#.ooooo..#."
+  ".#........#."
+  ".#.oooooo.#."
+  ".#........#."
+  ".#.oooo...#."
+  ".#........#."
+  ".##########."
+  "............"
+]
+
+photo = [
+  "............"
+  "...####....."
+  "############"
+  "#........oo#"
+  "#...####...#"
+  "#..#....#..#"
+  "#..#.oo.#..#"
+  "#..#....#..#"
+  "#...####...#"
+  "############"
+  "............"
+  "............"
+]
+
+musique = [
+  "............"
+  "....#######."
+  "....#######."
+  "....#.....#."
+  "....#.....#."
+  "....#.....#."
+  "....#.....#."
+  "..###...###."
+  ".#oo#..#oo#."
+  ".#oo#..#oo#."
+  "..##....##.."
+  "............"
+]
+
+reglages = [
+  "............"
+  "..o......#.."
+  "..o......#.."
+  ".###.....#.."
+  ".###.....#.."
+  "..#..###.#.."
+  "..#..###.#.."
+  "..#...#.###."
+  "..#...#.###."
+  "..#...#..o.."
+  "..#...#..o.."
+  "............"
+]
+
+carte = [
+  "....####...."
+  "...#....#..."
+  "..#..oo..#.."
+  "..#..oo..#.."
+  "..#......#.."
+  "...#....#..."
+  "...#....#..."
+  "....#..#...."
+  ".....##....."
+  "..o..##..o.."
+  "...oooooo..."
+  "............"
+]
+
+message = [
+  "............"
+  ".##########."
+  "#..........#"
+  "#.oo.oo.oo.#"
+  "#..........#"
+  "#.oooo.ooo.#"
+  "#..........#"
+  ".###.######."
+  "...#.#......"
+  "...##......."
+  "...#........"
+  "............"
+]
+
+telephone = [
+  "............"
+  ".###........"
+  "#..#........"
+  "#..#...oo..."
+  "#..#.....o.."
+  "#.#...o..o.."
+  "#..#...o...."
+  ".#..##.##..."
+  "..#...##.##."
+  "...#.......#"
+  "....#######."
+  "............"
+]
+
+reseau = [
+  "....####...."
+  "..##.oo.##.."
+  ".#..o..o..#."
+  ".#..o..o..#."
+  "#ooooooooo.#"
+  "#...o..o...#"
+  "#...o..o...#"
+  "#.ooooooooo#"
+  ".#..o..o..#."
+  ".#..o..o..#."
+  "..##.oo.##.."
+  "....####...."
+]
+
+disquette = [
+  "###########."
+  "#.#oooo#..##"
+  "#.#oo.o#...#"
+  "#.#oooo#...#"
+  "#.######...#"
+  "#..........#"
+  "#.########.#"
+  "#.#......#.#"
+  "#.#.oooo.#.#"
+  "#.#......#.#"
+  "#.#......#.#"
+  "############"
+]
+
+soleil = [
+  ".....oo....."
+  ".o...oo...o."
+  "..o......o.."
+  "....####...."
+  "...######..."
+  "oo.######.oo"
+  "oo.######.oo"
+  "...######..."
+  "....####...."
+  "..o......o.."
+  ".o...oo...o."
+  ".....oo....."
+]
+
+nuage = [
+  "............."
+  ".....####...."
+  "....#....#..."
+  "..##......##."
+  ".#..........#"
+  ".#..........#"
+  "..##########."
+  "............."
+]
+
+batterie = [
+  "###############."
+  "#.............#."
+  "#.............##"
+  "#.............##"
+  "#.............##"
+  "#.............#."
+  "###############."
+]
+
+# Le personnage du mode Pixel Future : un petit moniteur qui marche.
+marcheur1 = [
+  ".##########."
+  ".#oooooooo#."
+  ".#o##oo##o#."
+  ".#o##oo##o#."
+  ".#oooooooo#."
+  ".#oo####oo#."
+  ".#oooooooo#."
+  ".##########."
+  "...##..##..."
+  "...##...##.."
+  "..##.....##."
+  "............"
+]
+
+marcheur2 = [
+  "............"
+  ".##########."
+  ".#oooooooo#."
+  ".#o##oo##o#."
+  ".#o##oo##o#."
+  ".#oooooooo#."
+  ".#oo####oo#."
+  ".#oooooooo#."
+  ".##########."
+  "....#..#...."
+  "....#..#...."
+  "...##..##..."
+]
+
+## La marque : un écran et son invite.
+marque_svg = "<path fill=\"currentColor\" d=\"{_trace(terminal "#")}\"/><path class=\"px2\" d=\"{_trace(terminal "o")}\"/>"
+marque = pixel(slice(terminal 1 10) "marque")
+
+## La figure de Lissajous de l'ouverture : le tracé d'un oscilloscope.
+fn _point(i) = do
+  a = i * 2 * pi / 240
+  x = round(200 + 188 * sin(3 * a + 0.7) 1)
+  y = round(200 + 188 * sin(4 * a) 1)
+  "{x} {y}"
+end
+
+_courbe = "M" + (0..239).map(_point).join("L") + "Z"
+lissajous = raw("<svg class=\"lissajous\" viewBox=\"0 0 400 400\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><path class=\"trace\" d=\"{_courbe}\"/><path class=\"faisceau\" pathLength=\"1000\" d=\"{_courbe}\"/></svg>")
+
+## Un paysage en marches d'escalier : `hauteurs` est la hauteur de chaque colonne.
+fn _relief(n bas haut phase) = (0..n - 1).map(fn(x) = bas + abs(round((haut - bas) * (0.6 * sin(x * 0.37 + phase) + 0.4 * sin(x * 0.91 + phase * 2)))))
+fn _montagne(hauteurs total) = "M0 {total}" + enumerate(hauteurs).map(fn([x h]) = "V{total - h}H{x + 1}").join("") + "V{total}Z"
+paysage = raw("<svg class=\"paysage\" viewBox=\"0 0 48 40\" preserveAspectRatio=\"xMaxYMax slice\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path class=\"lune\" d=\"M33 5h6v1h1v1h1v6h-1v1h-1v1h-6v-1h-1v-1h-1v-6h1v-1h1z\"/><path class=\"mont1\" d=\"{_montagne(_relief(48 9 22 0.4) 40)}\"/><path class=\"mont2\" d=\"{_montagne(_relief(48 5 14 2.1) 40)}\"/><path class=\"mont3\" d=\"{_montagne(_relief(48 2 7 4.0) 40)}\"/></svg>")

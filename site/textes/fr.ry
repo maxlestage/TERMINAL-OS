@@ -1,0 +1,313 @@
+# Les textes du site en français. Un champ ajouté ici doit l'être dans
+# en.ry et es.ry : les tests le vérifient.
+
+textes = {
+  code: "fr"
+  nom_langue: "Français"
+  locale: "fr_FR"
+  titre: "TERMINAL OS · Le thème terminal rétro pour iPhone et Apple Watch"
+  description: "Un thème complet pour développeurs : écrans d'iPhone, cadrans d'Apple Watch, widgets, icônes et commandes UNIX, dessinés comme sur un terminal des années 80."
+
+  # Le cadre
+  aller: "Aller au contenu"
+  langues: "Langues"
+  principal: "Navigation principale"
+  accueil: "accueil"
+  phosphore: {titre: "Phosphore de l'écran" noms: ["Vert" "Ambre" "Unix" "Pixel"]}
+  barre: [["boot" "boot"] ["ios" "ios"] ["watch" "watch"] ["widgets" "widgets"] ["shell" "shell"]]
+
+  # L'ouverture
+  bios: [
+    ["TERMINAL OS BIOS 1.0" ""]
+    ["Phosphore P1" "OK"]
+    ["Mémoire" "Ko OK"]
+    ["Écran 0 : iPhone" "OK"]
+    ["Écran 1 : Apple Watch" "OK"]
+  ]
+  accroche: "Votre iPhone et votre Apple Watch, comme en 1984."
+  chapeau: "Un thème complet pour développeurs : écrans, icônes, widgets, cadrans et commandes, dessinés comme sur un terminal. L'application se prépare, écrite avec RYFLOW."
+  ouvrir_shell: "Ouvrir le terminal"
+  choisir: "Choisir un écran"
+
+  # Les directions
+  directions_titre: "Quatre écrans, un seul système"
+  directions_texte: "Touchez un moniteur : tout le site change de tube, et s'en souvient à la prochaine visite."
+  directions: [
+    ["CRT Green" "Vert phosphore, noir profond, lignes de balayage."]
+    ["Amber Mode" "L'ambre des terminaux de bureau, doux pour la nuit."]
+    ["Classic Unix" "Des fenêtres en relief, des panneaux et des commandes."]
+    ["Pixel Future" "Du pixel art et des animations image par image."]
+  ]
+  activer: "Allumer"
+  allume: "Allumé"
+
+  # iOS
+  ios_titre: "L'iPhone démarre en mode texte"
+  ios_texte: "Changez d'écran, de fond et d'icônes : chaque réglage se combine avec les autres."
+  ios_ecran: "Écran"
+  ios_ecrans: ["Verrou" "Accueil" "Commandes"]
+  ios_fond: "Fond d'écran"
+  ios_fonds: ["Raster" "Étoiles" "Paysage" "Hexa"]
+  ios_icone: "Icônes"
+  ios_icones: ["Trait" "Plein" "Nu"]
+  ios_points: [
+    ["Écran verrouillé" "L'heure en caractères de terminal, les notifications en lignes de journal, une invite à la place du bouton."]
+    ["Écran d'accueil" "Seize icônes dessinées sur une grille de douze pixels, et des widgets qui parlent comme `top`."]
+    ["Centre de contrôle" "Des cases à cocher en texte et des jauges en blocs, lisibles d'un coup d'œil."]
+    ["Fonds d'écran" "Quatre familles animées ici, prévues en image fixe pour l'iPhone."]
+  ]
+  tel: {
+    jour: "mardi 24 janvier"
+    notifs: [["git" "3 commits sur main"] ["ci" "tests réussis en 41 s"] ["cron" "sauvegarde terminée"]]
+    deverrouiller: "glisser pour ouvrir"
+    apps: ["Shell" "Git" "Fichiers" "SSH" "Moniteur" "Mail" "Agenda" "Notes" "Photo" "Musique" "Réglages" "Plans"]
+    controles: [["avion" "0"] ["wifi" "1"] ["bluetooth" "1"] ["données" "1"]]
+    jauges: [["lumière" 7] ["volume" 4]]
+    boutons: ["lampe" "minuteur" "calcul" "photo"]
+  }
+
+  # Apple Watch
+  watch_titre: "Six cadrans pour le poignet"
+  watch_texte: "Des cadrans conceptuels, avec leurs complications. Sur une vraie montre, le thème passera par les complications et les widgets : watchOS réserve les cadrans à Apple."
+  cadrans: [
+    ["Login" "L'heure après une invite."]
+    ["Processus" "Processeur, mémoire et batterie en trois anneaux."]
+    ["Binaire" "Heures, minutes et secondes en base 2."]
+    ["Sonar" "Vos rendez-vous sont des échos."]
+    ["Aiguilles" "Une montre dessinée en pixels."]
+    ["Charge" "La journée comme un graphe de charge."]
+  ]
+
+  # Widgets
+  widgets_titre: "Dix widgets qui tournent"
+  widgets_texte: "L'heure et le calendrier sont les vôtres. Les autres valeurs sont des exemples, calculés dans la page."
+  w: {
+    horloge: "horloge" cpu: "cpu" ram: "ram" batterie: "batterie" meteo: "météo" calendrier: "calendrier"
+    git: "git" focus: "concentration" terminal: "journal" notifs: "notifications"
+    jours: ["l" "m" "m" "j" "v" "s" "d"]
+    mois: ["janvier" "février" "mars" "avril" "mai" "juin" "juillet" "août" "septembre" "octobre" "novembre" "décembre"]
+    ciel: "éclaircies"
+    libre: "libres"
+    reste: "2 j 4 h"
+    commits: "commits sur 16 semaines"
+    lancer: "Lancer"
+    pause: "Pause"
+    remise: "Remettre à 25:00"
+    fini: "Terminé. Levez les yeux de l'écran."
+    travail: "un bloc de 25 minutes"
+    lignes: ["sshd: session ouverte" "cron: sauvegarde lancée" "git: 3 objets reçus" "kernel: horloge calée" "ci: 214 tests réussis" "dhcp: bail renouvelé" "cron: sauvegarde finie" "sshd: session fermée"]
+    messages: [["ci" "Le déploiement est en ligne."] ["git" "Une revue vous attend."] ["agenda" "Point d'équipe à 14:00."]]
+  }
+
+  # Terminal
+  shell_titre: "Un vrai shell, dans la page"
+  shell_texte: "Écrivez une commande ou touchez-en une. Il n'y a pas de serveur derrière : tout s'exécute dans votre navigateur, en RYTHME."
+  shell: {
+    label: "Commande"
+    envoyer: "Entrer"
+    accueil: ["TERMINAL OS 1.0 (tty1)" "Écrivez help pour la liste des commandes."]
+    aide: [
+      ["ls, cd, cat, pwd" "se déplacer et lire des fichiers"]
+      ["git status, git log" "l'état du dépôt d'exemple"]
+      ["top, ps, uptime" "les processus"]
+      ["ping, ssh watch" "le réseau"]
+      ["theme amber" "changer d'écran : green, amber, unix, pixel"]
+      ["rythme 6 * 7" "exécuter du RYTHME"]
+      ["neofetch, date, echo" "le système"]
+      ["history, clear, reboot" "la session"]
+    ]
+    inconnue: "commande introuvable. Essayez help."
+    absent: "aucun fichier ou dossier de ce nom"
+    dossier: "est un dossier"
+    themes: "Thèmes : green, amber, unix, pixel"
+    theme_mis: "Écran allumé :"
+    sudo: "visiteur n'est pas dans le fichier sudoers. L'incident sera signalé."
+    montre: ["Connexion à watch.local…" "Bienvenue au poignet. 1 écran, 2 boutons, 0 clavier." "Connexion fermée."]
+    adieu: "Il n'y a pas de sortie : c'est votre téléphone."
+    expression: "Donnez une expression : rythme 6 * 7"
+    lisezmoi: "TERMINAL OS\n\nUn thème terminal pour iPhone et Apple Watch.\nQuatre écrans, dix widgets, six cadrans.\nL'application s'écrit avec RYFLOW."
+    code: "Bonjour, développeur"
+  }
+  commandes_titre: "Les commandes du thème"
+  commandes: [
+    ["Fichiers" [["ls -la" "tout lister, fichiers cachés compris"] ["cd -" "revenir au dossier précédent"] ["find . -name \"*.ry\"" "chercher par nom"] ["du -sh *" "la taille de chaque élément"] ["tail -f app.log" "suivre un journal"]]]
+    ["Processus" [["ps aux" "tous les processus"] ["top" "les plus gourmands, en direct"] ["kill -15 PID" "demander l'arrêt"] ["nohup cmd &" "continuer après la déconnexion"] ["jobs" "les tâches de ce shell"]]]
+    ["Réseau" [["ping -c 3 hôte" "la machine répond-elle ?"] ["curl -I url" "seulement les en-têtes"] ["dig domaine" "interroger le DNS"] ["ss -tulpn" "les ports ouverts"] ["traceroute hôte" "le chemin des paquets"]]]
+    ["SSH" [["ssh user@hôte" "ouvrir une session"] ["ssh-keygen -t ed25519" "créer une clé"] ["scp f user@hôte:" "copier un fichier"] ["ssh -L 8080:localhost:80 hôte" "un tunnel local"]]]
+    ["Git" [["git status -sb" "l'état, en court"] ["git switch -c nom" "créer une branche"] ["git log --oneline" "l'historique compact"] ["git stash" "mettre de côté"] ["git bisect start" "trouver le commit fautif"]]]
+    ["Surveillance" [["uptime" "la charge moyenne"] ["df -h" "la place sur les disques"] ["free -h" "la mémoire libre"] ["journalctl -f" "le journal du système"] ["watch -n 1 cmd" "relancer chaque seconde"]]]
+    ["Raccourcis" [["Ctrl + R" "chercher dans l'historique"] ["Ctrl + A / E" "début, fin de ligne"] ["Ctrl + W" "effacer un mot"] ["Ctrl + L" "nettoyer l'écran"] ["!!" "répéter la dernière commande"]]]
+  ]
+
+  # Animations
+  effets_titre: "Chaque pixel sait bouger"
+  effets_texte: "Dix effets composent le thème. Ils s'arrêtent tous si votre appareil demande moins d'animations."
+  effets: ["Curseur" "Démarrage BIOS" "Boot UNIX" "Fenêtre CRT" "Balayage" "Glitch" "Transition" "Parallaxe" "Défilement" "Au toucher"]
+  effet_boot: ["réseau" "horloge" "shell"]
+  effet_touche: "Touchez"
+
+  # Installer
+  installer_titre: "Installez ce site"
+  installer_texte: "Il s'ouvre en plein écran, avec son icône et son écran de démarrage, même sans réseau."
+  installer: [
+    ["iPhone et iPad" ["Ouvrez cette page dans Safari." "Touchez Partager." "Choisissez Sur l'écran d'accueil."]]
+    ["Android" ["Ouvrez cette page dans Chrome." "Touchez le menu ⋮." "Choisissez Installer l'application."]]
+  ]
+  suite_titre: "L'application arrive"
+  suite_texte: "Ce site présente le thème. L'application qui posera les fonds, les widgets et les complications est développée à part, avec RYFLOW."
+  suite_lien: "Découvrir RYFLOW"
+  suite_journal: "Suivre l'avancement"
+
+  # Pied
+  arret: ["Arrêt demandé par le visiteur" "Synchronisation des disques" "Écran éteint. Bonne nuit."]
+  pied_groupes: ["fonctionnalités" "documentation" "projet" "écosystème" "réseaux" "langues"]
+  pied_ios: "Écrans d'iPhone"
+  pied_watch: "Apple Watch"
+  pied_widgets: "Widgets"
+  pied_shell: "Terminal"
+  pied_commandes: "Commandes"
+  pied_effets: "Animations"
+  pied_directions: "Les quatre écrans"
+  pied_installer: "Installer le site"
+  pied_guide: "Guide du thème"
+  pied_compat: "Compatibilité"
+  pied_faq: "Questions fréquentes"
+  pied_acces: "Accessibilité"
+  pied_journal: "Changelog"
+  pied_confid: "Confidentialité"
+  pied_credits: "Crédits"
+  pied_contact: "Contact"
+  pied_plan: "Plan du site"
+  pied_langage: "RYTHME, le langage"
+  pied_framework: "FACILE, le framework"
+  pied_studio: "RYFLOW, l'atelier d'applications"
+  pied_github: "GitHub"
+  pied_code: "Code du site"
+  haut: "Remonter"
+  droits: "© 2026 Maxime Nathan Lestage. Tous droits réservés."
+  fait_avec: "Site écrit uniquement en RYTHME, avec FACILE."
+  marques: "iPhone, Apple Watch, iOS et watchOS sont des marques d'Apple Inc. Ce projet n'est pas lié à Apple."
+
+  # Pages
+  sommaire: "Dans cette page"
+  guide_corps: "## Ce qu'est TERMINAL OS
+
+TERMINAL OS est un thème : un ensemble de fonds, d'icônes, de widgets, de complications et de réglages qui se ressemblent. Ce site en montre le dessin complet. L'application qui l'installera est développée à part, avec RYFLOW.
+
+## Les quatre écrans
+
+- **CRT Green** : un vert proche du phosphore P1, sur un noir à peine teinté. C'est l'écran par défaut.
+- **Amber Mode** : l'ambre du phosphore P3, plus doux le soir.
+- **Classic Unix** : un bureau clair, des fenêtres en relief, sans halo ni balayage. C'est aussi l'écran le plus lisible au soleil.
+- **Pixel Future** : une palette de jeu vidéo et des bords en marches d'escalier.
+
+Le choix se fait en haut de chaque page. Il est gardé dans votre navigateur.
+
+## Les écrans d'iPhone
+
+L'écran verrouillé remplace les bulles par des lignes de journal. L'écran d'accueil pose seize icônes sur une grille de douze pixels. Le centre de contrôle écrit ses cases en texte. Les fonds existent en quatre familles : raster, étoiles, paysage et hexa.
+
+## L'Apple Watch
+
+Les six cadrans sont des concepts. Leurs éléments (anneaux, graphe, prochaine réunion) sont pensés pour devenir des complications et des widgets de la pile intelligente.
+
+## Les widgets
+
+Horloge, processeur, mémoire, batterie, météo, calendrier, Git, concentration, journal et notifications. Sur ce site, l'heure, le calendrier et le minuteur de concentration fonctionnent vraiment. Le reste montre des valeurs d'exemple.
+
+## Le terminal
+
+Le terminal de l'accueil comprend une vingtaine de commandes. `theme pixel` change l'écran du site, et `rythme 6 * 7` exécute une expression RYTHME dans la page. Les flèches haut et bas rappellent les commandes précédentes.
+
+## Accessibilité
+
+- Toutes les animations s'arrêtent quand l'appareil demande moins d'animations.
+- Les textes gardent un contraste d'au moins 4,5 pour 1 sur les quatre écrans.
+- Tout se fait au clavier, et chaque zone à toucher mesure au moins 44 pixels.
+- Sans JavaScript, les textes, les écrans et les réglages de l'iPhone restent utilisables.
+
+## Comment le site est fait
+
+Pages, styles, dessins, démonstrations et export sont écrits en RYTHME, avec FACILE. Les dessins en pixels sont des grilles de texte, transformées en tracés."
+  compat_intro: "Ce qu'un thème a le droit de faire sur un iPhone et une Apple Watch, et ce qui reste un concept."
+  compat_tetes: ["Élément" "Comment" "État"]
+  compat: [
+    ["Fonds d'écran" "Des images à enregistrer dans Photos, puis à choisir dans les réglages." "oui"]
+    ["Icônes" "Posées une par une avec l'app Raccourcis : iOS ne laisse pas une app changer celles des autres." "partiel"]
+    ["Widgets d'accueil" "Fournis par l'application." "oui"]
+    ["Widgets de l'écran verrouillé" "Fournis par l'application, dans les formats d'Apple." "oui"]
+    ["Centre de contrôle" "Des boutons de l'application, à partir d'iOS 18. Le reste du panneau ne change pas." "partiel"]
+    ["Complications" "Fournies par l'application pour Apple Watch." "oui"]
+    ["Cadrans complets" "watchOS n'accepte que les cadrans d'Apple." "non"]
+    ["Démarrage et police du système" "Inaccessibles aux applications." "non"]
+  ]
+  compat_etats: {oui: "Possible" partiel: "En partie" non: "Concept"}
+  compat_corps: "## Ce site
+
+Le site se lit dans tous les navigateurs actuels, à partir de 320 pixels de large. Les animations liées au défilement demandent un navigateur récent (Safari 26, Chrome 115 ou plus). Ailleurs, le contenu s'affiche simplement sans elles.
+
+## Ce que le site ne peut pas faire
+
+Un site ne modifie pas iOS et n'installe pas de cadran sur une montre. Celui-ci présente le thème, rien de plus."
+  faq: [
+    ["Puis-je installer le thème aujourd'hui ?" "Pas encore. Ce site montre le concept complet. L'application est développée à part, avec RYFLOW. Le changelog dira quand elle sera prête."]
+    ["Pourquoi installer le site, alors ?" "Pour l'avoir en plein écran et sans réseau : le terminal, les widgets et les quatre écrans marchent hors connexion."]
+    ["Faut-il débrider son iPhone ?" "Non. Le thème s'en tient à ce qu'Apple autorise : fonds, raccourcis, widgets, boutons du centre de contrôle et complications."]
+    ["Aurai-je les cadrans sur ma montre ?" "Pas tels quels. watchOS n'accepte que les cadrans d'Apple. Le thème viendra par les complications et les widgets."]
+    ["Les icônes gardent-elles leurs pastilles ?" "Non. Une icône posée avec Raccourcis ouvre l'application, mais n'affiche pas le nombre de notifications."]
+    ["Le terminal est-il un vrai shell ?" "Il répond vraiment, dans la page, sur un petit système de fichiers d'exemple. Il ne touche ni à votre appareil ni à un serveur."]
+    ["Les animations me gênent. Que faire ?" "Activez Réduire les animations dans les réglages d'accessibilité de l'appareil : le site les arrête toutes."]
+    ["Et Android ?" "Ce site s'installe aussi sur Android. Le thème, lui, est dessiné pour l'iPhone et l'Apple Watch."]
+  ]
+  journal_intro: "Les versions du site et du thème, de la plus récente à la plus ancienne."
+  journal: [
+    ["1.0.0" "28 décembre 2026" ["Le site en français, en anglais et en espagnol." "Quatre écrans : CRT Green, Amber Mode, Classic Unix, Pixel Future." "Six cadrans, dix widgets, seize icônes et un terminal." "Installation sur l'écran d'accueil et lecture hors connexion."]]
+  ]
+  journal_apres: "À venir"
+  journal_suite: ["L'application, écrite avec RYFLOW." "Les fonds d'écran à la taille de chaque iPhone." "Les complications pour Apple Watch."]
+  confid_corps: "## Ce que ce site ne fait pas
+
+Pas de publicité, pas de traceur, pas de mesure d'audience, pas de cookie. Les polices, les scripts et les styles viennent tous de ce site.
+
+## Ce qui reste sur votre appareil
+
+Le site garde dans votre navigateur l'écran choisi (vert, ambre, Unix ou pixel) et une copie de ses pages, pour marcher sans réseau. Ce que vous écrivez dans le terminal reste dans la page et disparaît quand vous la fermez. Pour tout effacer, supprimez les données de ce site dans les réglages du navigateur.
+
+## L'hébergeur
+
+Le site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs et peut la garder dans ses journaux.
+
+## Vos droits
+
+L'auteur du site ne reçoit aucune donnée sur vous."
+  credits_corps: "## Conception
+
+TERMINAL OS est un projet de Maxime Nathan Lestage.
+
+## Outils
+
+- [RYTHME](https://maxlestage.github.io/Rythme/), le langage du site.
+- [FACILE](https://maxlestage.github.io/Facile/), le framework web.
+- [RYFLOW](https://maxlestage.github.io/RYFLOW/), pour l'application à venir.
+
+## Polices
+
+- **Workbench**, de Jens Kutilek et du projet Homecomputer Fonts, d'après l'écran de l'Amiga.
+- **Departure Mono**, de Helena Zhang.
+- **IBM Plex Mono**, d'IBM.
+
+Toutes les trois sont sous licence SIL Open Font.
+
+## Dessins
+
+Les icônes, les cadrans, le paysage et la figure de Lissajous sont dessinés pour ce site.
+
+## Contact
+
+Une question, une idée, une erreur : ouvrez un ticket sur [la page du projet](https://github.com/maxlestage/TERMINAL-OS/issues)."
+  perdu_titre: "Secteur introuvable"
+  perdu_texte: "Cette page n'est pas sur le disque."
+  perdu_bouton: "Revenir à l'accueil"
+  hors_titre: "Pas de porteuse"
+  hors_texte: "Vous êtes hors connexion. Les pages déjà chargées restent lisibles."
+}

@@ -1,0 +1,177 @@
+# La page d'accueil.
+
+use langues
+use cadre
+use icones
+use appareils
+use client/terminal
+use client/widgets
+
+fn _lettres(mot debut) = span({class: "titre-mot"} chars(mot).enumerate.map(fn([i c]) = span({class: "l" style: {"--i": i + debut}} c)))
+
+fn _bios(i [nom reponse] langue) = li({style: {"--i": i}} [
+  span(nom)
+  if reponse == "" then () else span({class: "points" "aria-hidden": "true"})
+  if i == 2 then span({class: "bios-ok"} [span({class: "memoire" "aria-label": "65536"}) " " reponse]) else span({class: "bios-ok"} reponse)
+])
+
+fn _ouverture(t) = section({class: "ouverture" id: "boot"} [
+  icones.lissajous
+  div({class: "large ouverture-grille"} [
+    ul({class: "bios"} t.bios.enumerate.map(fn([i ligne]) = _bios(i ligne t.code)))
+    h1({"aria-label": "TERMINAL OS"} [_lettres("TERMINAL" 0) span({class: "titre-bas"} [_lettres("OS" 8) span({class: "curseur gros"})])])
+    p({class: "accroche"} t.accroche)
+    p({class: "chapeau"} t.chapeau)
+    div({class: "actions"} [
+      a({class: "bouton plein" href: "#shell"} t.ouvrir_shell)
+      a({class: "bouton" href: "#directions"} t.choisir)
+    ])
+  ])
+])
+
+# Ce que montre chaque moniteur, dans sa propre palette.
+fn _scene("vert") = [
+  p({class: "s-ligne s1"} "> LOAD \"*\",8,1")
+  p({class: "s-ligne s2"} "SEARCHING FOR *")
+  p({class: "s-ligne s3"} "READY.")
+  span({class: "curseur"})
+]
+fn _scene("ambre") = [
+  p({class: "s-tableur-tete"} ["A1  " span("SALES 1984")])
+  div({class: "s-tableur"} (0..8).map(fn(i) = h("i" {style: {"--i": i "--v": [35 48 42 60 55 72 66 84 92][i]}})))
+  p({class: "s-tableur-pied"} "/BCDFGIMPRSTVW")
+]
+fn _scene("unix") = [
+  div({class: "s-fen f1"} [h("b" "xclock") div({class: "s-horloge"} [h("i") h("i")])])
+  div({class: "s-fen f2"} [h("b" "xterm") p(["$ make" h("br") "cc -o os" span({class: "curseur"})])])
+]
+fn _scene(_) = [
+  icones.paysage
+  div({class: "s-marcheur"} [icones.pixel(icones.marcheur1 "pas1") icones.pixel(icones.marcheur2 "pas2")])
+  div({class: "s-sol"})
+]
+
+fn _directions(t) = section({class: "directions" id: "directions"} [
+  div({class: "large"} [
+    cadre.intro(t.directions_titre t.directions_texte)
+    div({class: "moniteurs"} zip(["vert" "ambre" "unix" "pixel"] t.directions).enumerate.map(fn([i [cle [nom quoi]]]) = label({class: "moniteur mon-{cle}" for: "phos-{cle}" style: {"--i": i}} [
+      span({class: "coque" "aria-hidden": "true"} [
+        span({class: "tube p-{cle}"} [div({class: "scene scene-{cle}"} _scene(cle))])
+        span({class: "coque-bas"} [h("i") h("i") span({class: "diode"})])
+      ])
+      span({class: "moniteur-pied" "aria-hidden": "true"})
+      strong(nom)
+      span({class: "moniteur-texte"} quoi)
+      span({class: "moniteur-etat"} [span({class: "a-allumer"} "[ ] " + t.activer) span({class: "est-allume"} "[x] " + t.allume)])
+    ])))
+  ])
+])
+
+fn _ios(t) = section({class: "ios" id: "ios"} [
+  div({class: "large ios-grille"} [
+    cadre.intro(t.ios_titre t.ios_texte)
+    appareils.telephone(t.tel)
+    div({class: "ios-choix"} [
+      appareils.choix("ecran" t.ios_ecran t.ios_ecrans)
+      appareils.choix("fond" t.ios_fond t.ios_fonds)
+      appareils.choix("icone" t.ios_icone t.ios_icones)
+    ])
+    dl({class: "ios-points"} t.ios_points.map(fn([nom texte]) = div([dt(nom) dd(_code(texte))])))
+  ])
+])
+
+## Un texte où les mots entre accents graves sont du code.
+fn _code(texte) = split(texte "`").enumerate.map(fn([i morceau]) = if i % 2 == 1 then code(morceau) else morceau)
+
+fn _watch(t) = section({class: "watch" id: "watch"} [
+  div({class: "large"} [
+    cadre.intro(t.watch_titre t.watch_texte)
+    appareils.montres(t.cadrans)
+  ])
+])
+
+fn _widgets(t) = section({class: "widgets" id: "widgets"} [
+  div({class: "large"} [
+    cadre.intro(t.widgets_titre t.widgets_texte)
+    island(widgets.component {t: t.w dessins: {batterie: icones.trace(icones.batterie) soleil: icones.trace(icones.soleil) nuage: icones.trace(icones.nuage)}})
+  ])
+])
+
+fn _shell(t) = section({class: "shell" id: "shell"} [
+  div({class: "large"} [
+    cadre.intro(t.shell_titre t.shell_texte)
+    div({class: "fenetre shell-fenetre"} [
+      div({class: "fenetre-barre" "aria-hidden": "true"} [h("i") span("visitor@terminal-os") h("i")])
+      island(terminal.component {t: t.shell})
+    ])
+    div({class: "commandes" id: "commandes"} [
+      h3(t.commandes_titre)
+      div({class: "familles"} t.commandes.enumerate.map(fn([i [nom liste]]) = details({class: "fenetre" open: i == 0} [
+        summary([span(nom) small(len(liste))])
+        dl(liste.map(fn([commande quoi]) = div([dt(code(commande)) dd(quoi)])))
+      ])))
+    ])
+  ])
+])
+
+fn _effet(0 _) = p([span("root@tty1:~# ") span({class: "curseur"})])
+fn _effet(1 _) = ul(["CPU 8 MHz" "RAM 65536" "FDD 3.5\"" "BOOT A:"].enumerate.map(fn([i l]) = li({style: {"--i": i}} l)))
+fn _effet(2 t) = ul(t.effet_boot.enumerate.map(fn([i l]) = li({style: {"--i": i}} [span({class: "ok"} "[ OK ]") " " l])))
+fn _effet(3 _) = div({class: "e-crt"} "ON")
+fn _effet(4 _) = div({class: "e-balayage"} [span("SCAN") h("i")])
+fn _effet(5 _) = div({class: "e-glitch"} [span("ERR_42") span("ERR_42") span("ERR_42")])
+fn _effet(6 _) = div({class: "e-transition"} (0..23).map(fn(i) = h("i" {style: {"--i": (i % 6) + (i // 6)}})))
+fn _effet(7 _) = div({class: "e-parallaxe"} [h("i") h("i") h("i")])
+fn _effet(8 _) = div({class: "e-defile"} pre((0..15).map(fn(i) = "{pad_left(text(i % 8 + 1) 2 "0")} {["let there" "be light" "goto 10" "fork()" "yield" "return 0" "halt" "nop"][i % 8]}").join("\n")))
+fn _effet(_ t) = label({class: "e-touche"} [h("input" {type: "checkbox"}) span(t.effet_touche)])
+
+fn _effets(t) = section({class: "effets" id: "effets"} [
+  div({class: "large"} [
+    cadre.intro(t.effets_titre t.effets_texte)
+    ul({class: "effets-grille"} t.effets.enumerate.map(fn([i nom]) = li({class: "fenetre effet effet-{i}"} [
+      div({class: "effet-scene" "aria-hidden": if i == 9 then () else "true"} _effet(i t))
+      h3(nom)
+    ])))
+  ])
+])
+
+fn _installer(t) = section({class: "installer" id: "installer"} [
+  div({class: "large installer-grille"} [
+    cadre.intro(t.installer_titre t.installer_texte)
+    div({class: "pose" "aria-hidden": "true"} [
+      ..((0..7).map(fn(i) = span({class: "pose-vide" style: {"--i": i}})))
+      span({class: "pose-icone"} icones.marque)
+    ])
+    div({class: "etapes"} t.installer.map(fn([ou liste]) = div([h3(ou) ol(liste.map(fn(e) = li(e)))])))
+  ])
+])
+
+fn _suite(t) = section({class: "suite"} [
+  div({class: "large"} [
+    h2(cadre.mots(t.suite_titre))
+    div({class: "chargement" "aria-hidden": "true"} (0..19).map(fn(i) = h("i" {style: {"--i": i}})))
+    p(t.suite_texte)
+    div({class: "actions"} [
+      a({class: "bouton plein" href: "https://maxlestage.github.io/RYFLOW/"} t.suite_lien)
+      a({class: "bouton" href: langues.lien(t.code "/changelog")} t.suite_journal)
+    ])
+  ])
+])
+
+fn accueil(langue) = do
+  t = langues.textes(langue)
+  cadre.page_du_site(langue {
+    titre: t.titre
+    description: t.description
+    chemin: "/"
+    json_ld: {
+      "@context": "https://schema.org"
+      "@type": "WebSite"
+      name: "TERMINAL OS"
+      description: t.description
+      inLanguage: langue
+      url: langues.absolu(langues.lien(langue "/"))
+      author: {"@type": "Person" name: "Maxime Nathan Lestage"}
+    }
+  } [_ouverture(t) _directions(t) _ios(t) _watch(t) _widgets(t) _shell(t) _effets(t) _installer(t) _suite(t)])
+end

@@ -1,0 +1,123 @@
+# Les tests du site, lancés par `facile test site` : l'application en mémoire,
+# sans ouvrir de port.
+
+use ../langues
+use ../style
+use ../styles/palettes
+use ../client/terminal
+use ../client/widgets
+
+chemins = ["/" "/documentation" "/compatibilite" "/faq" "/changelog" "/confidentialite" "/credits"]
+
+pages = cartesian_product(langues.codes chemins).map(fn([langue chemin]) = {langue: langue adresse: langues.lien(langue chemin)})
+
+## La forme d'un texte : ses champs et la longueur de ses listes, à toute profondeur.
+fn forme(x) = match type_of(x)
+  "Record" -> entries(x) |> sort_by(fn([nom _]) = nom) |> map(fn([nom valeur]) = [nom forme(valeur)])
+  "List" -> x.map(forme)
+  autre -> autre
+end
+
+test "les trois langues ont les mêmes textes et les mêmes listes"
+  attendue = forme(langues.textes("fr"))
+  for code in ["en" "es"] do
+    for [a b] in zip(forme(langues.textes(code)) attendue) do assert_eq([code a] [code b])
+    assert_eq(len(forme(langues.textes(code))) len(attendue))
+  end
+end
+
+test "chaque page répond, dans sa langue et avec ses traductions"
+  for page in pages do
+    reponse = client.get(page.adresse)
+    assert_eq([page.adresse reponse.status] [page.adresse 200])
+    assert(reponse.body.contains("<html lang=\"{page.langue}\"") "{page.adresse} : la langue")
+    for code in langues.codes do assert(reponse.body.contains("hreflang=\"{code}\"") "{page.adresse} : le lien vers {code}")
+    assert_eq([page.adresse len(captures_all(reponse.body "(<h1[ >])"))] [page.adresse 1])
+    assert(reponse.body.contains("width=device-width") "{page.adresse} : l'écran d'un téléphone")
+  end
+end
+
+test "les liens du site mènent à une page, et leurs ancres existent"
+  corps = dict(pages.map(fn(p) = [p.adresse client.get(p.adresse).body]))
+  liens = unique(values(corps).flat_map(fn(html) = captures_all(html "<a [^>]*href=\"(/[^\"]*)\"").map(fn(c) = c[1])))
+  for lien in liens do
+    [page ancre] = if contains(lien "#") then split(lien "#") else [lien ""]
+    if page == "/sitemap.xml" then assert_eq(client.get(page).status 200)
+    else do
+      assert(contains(corps page) "{lien} : page absente")
+      if ancre != "" then assert(contains(corps[page] "id=\"{ancre}\"") "{lien} : ancre absente")
+    end
+  end
+end
+
+test "aucune valeur de RYTHME n'est écrite telle quelle dans une page"
+  for page in pages do assert(not client.get(page.adresse).body.contains("anchor: ") "{page.adresse} : un enregistrement affiché")
+end
+
+test "l'application s'installe dans les trois langues"
+  for m in ["/manifest.webmanifest" "/en/manifest.webmanifest" "/es/manifest.webmanifest"] do
+    reponse = client.get(m)
+    assert_eq([m reponse.status] [m 200])
+    manifeste = unwrap(parse_json(reponse.body))
+    assert_eq(manifeste.display "standalone")
+    for image in manifeste.icons + manifeste.screenshots do assert(file_exists("public" + remove_prefix(image.src "/static")) "{image.src} : absente")
+  end
+  assert(client.get("/sw.js").body.contains("/hors-ligne") "la page hors ligne est gardée")
+end
+
+test "chaque écran de démarrage existe"
+  images = captures_all(client.get("/").body "startup-image[^>]*href=\"/static/([^\"]+)\"")
+  assert_eq(len(images) 11)
+  for [_ fichier] in images do assert(file_exists("public/{fichier}") "{fichier} : absent")
+end
+
+test "une adresse inconnue le dit" = assert_eq(client.get("/rien-ici").status 404)
+
+test "le plan du site a chaque page" = assert_eq(len(captures_all(client.get("/sitemap.xml").body "(<loc>)")) len(pages))
+
+test "les animations s'arrêtent quand l'appareil le demande, et rien ne dépasse en largeur"
+  assert(style.feuille.contains("prefers-reduced-motion:reduce") or style.feuille.contains("prefers-reduced-motion: reduce") "le réglage est lu")
+  assert(style.feuille.contains("overflow-x:clip") "la page ne défile pas de côté")
+end
+
+## La clarté d'une couleur `#rrggbb`, et le contraste de deux couleurs (WCAG 2).
+fn clarte(couleur) = do
+  voies = [1 3 5].map(fn(i) = unwrap(from_base(slice(couleur i i + 2) 16)) / 255) |> map(fn(v) = if v <= 0.04045 then v / 12.92 else ((v + 0.055) / 1.055) ** 2.4)
+  0.2126 * voies[0] + 0.7152 * voies[1] + 0.0722 * voies[2]
+end
+
+fn contraste(a b) = (max(clarte(a) clarte(b)) + 0.05) / (min(clarte(a) clarte(b)) + 0.05)
+
+test "les textes restent lisibles sur les quatre écrans"
+  for nom p in dict(entries(palettes.palettes)) do
+    for texte in ["--encre" "--doux" "--vif" "--alt"] do
+      for fond in ["--fond" "--fond2"] do assert(contraste(p[texte] p[fond]) >= 4.5 "{nom} : {texte} sur {fond} = {contraste(p[texte] p[fond])}")
+    end
+    assert(contraste(p["--sur"] p["--vif"]) >= 4.5 "{nom} : boutons")
+    assert(contraste(p["--barre-encre"] p["--barre"]) >= 4.5 "{nom} : barres")
+  end
+end
+
+fn sorties(commandes) = do
+  etat = terminal.init({t: langues.textes("fr").shell})
+  for c in commandes do
+    suite = terminal.executer(etat c)
+    etat = if type_of(suite) == "Record" and is_some(get(suite "lignes")) then suite else etat
+  end
+  etat
+end
+
+test "le terminal se déplace, lit et calcule"
+  assert_eq(sorties(["cd src"]).dossier "~/src")
+  assert_eq(sorties(["cd src" "cd .."]).dossier "~")
+  assert_eq(sorties(["cd nulle-part"]).dossier "~")
+  assert_eq(sorties(["cat themes/amber.ry"]).lignes[-2][1] "name = \"amber\"")
+  assert_eq(sorties(["rythme 6 * 7"]).lignes[-1] ["" "42"])
+  assert_eq(sorties(["clear"]).lignes [])
+  assert_eq(sorties(["nimporte"]).lignes[-1][0] "faute")
+  for commande in terminal.rapides |> filter(fn(c) = c != "clear" and not starts_with(c "theme")) do assert(sorties([commande]).lignes[-1][0] != "faute" commande)
+end
+
+test "les charges des widgets restent entre 4 et 96"
+  check_all(ints(0 100000) fn(n) = widgets.charge(n n % 8) >= 4 and widgets.charge(n n % 8) <= 96)
+end

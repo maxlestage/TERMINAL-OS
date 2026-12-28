@@ -1,0 +1,75 @@
+# Les autres pages : guide, compatibilité, questions, changelog, confidentialité,
+# crédits, page perdue et page hors connexion.
+
+use langues
+use cadre
+
+fn _page(langue chemin titre description contenu) = cadre.page_du_site(langue {titre: "{titre} · TERMINAL OS" description: description chemin: chemin} [
+  article({class: "texte"} [div({class: "large"} [h1(cadre.mots(titre)) ..contenu])])
+])
+
+fn documentation(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/documentation" t.pied_guide t.description [
+    div({class: "guide"} [
+      nav({class: "sommaire" "aria-label": t.sommaire} [h2(t.sommaire) ul(toc(t.guide_corps).map(fn(titre) = li(a({href: "#" + titre.anchor} titre.title))))])
+      div({class: "prose"} markdown(t.guide_corps))
+    ])
+  ])
+end
+
+fn compatibilite(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/compatibilite" t.pied_compat t.compat_intro [
+    p({class: "chapeau"} t.compat_intro)
+    dl({class: "compat"} t.compat.map(fn([element comment etat]) = div({class: "compat-{etat}"} [
+      dt(element)
+      dd({class: "compat-etat"} t.compat_etats[etat])
+      dd(comment)
+    ])))
+    div({class: "prose"} markdown(t.compat_corps))
+  ])
+end
+
+fn faq(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/faq" t.pied_faq t.faq[0][1] [
+    div({class: "questions"} t.faq.enumerate.map(fn([i [question reponse]]) = details({class: "fenetre" open: i == 0} [summary(span(question)) p(reponse)])))
+  ])
+end
+
+fn changelog(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/changelog" t.pied_journal t.journal_intro [
+    p({class: "chapeau"} t.journal_intro)
+    ol({class: "journal"} [
+      li({class: "a-venir"} [h2(t.journal_apres) ul(t.journal_suite.map(fn(l) = li(l)))])
+      ..(t.journal.map(fn([version quand points]) = li([h2(version) p({class: "quand"} quand) ul(points.map(fn(l) = li(l)))])))
+    ])
+  ])
+end
+
+fn confidentialite(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/confidentialite" t.pied_confid t.pied_confid [div({class: "prose"} markdown(t.confid_corps))])
+end
+
+fn credits(langue) = do
+  t = langues.textes(langue)
+  _page(langue "/credits" t.pied_credits t.pied_credits [div({class: "prose"} markdown(t.credits_corps))])
+end
+
+# Ces deux pages servent toutes les langues : elles parlent les trois.
+fn _trois(code_http grand titre texte) = cadre.page_du_site("fr" {titre: "TERMINAL OS" description: "TERMINAL OS" chemin: "/" code: code_http cache: true} [
+  article({class: "texte perdue"} [div({class: "large"} [
+    p({class: "grand-code" "aria-hidden": "true"} grand)
+    ..(langues.toutes.map(fn(t) = div({class: "fenetre" lang: t.code} [
+      h(if t.code == "fr" then "h1" else "h2" t[titre])
+      p(t[texte])
+      a({class: "bouton" href: langues.lien(t.code "/")} t.perdu_bouton)
+    ])))
+  ])])
+])
+
+fn perdue() = _trois(404 "404" "perdu_titre" "perdu_texte")
+fn hors_ligne() = _trois(200 "ATH0" "hors_titre" "hors_texte")

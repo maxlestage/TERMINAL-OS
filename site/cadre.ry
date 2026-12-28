@@ -1,0 +1,140 @@
+# Le cadre de chaque page : la tête, l'en-tête, la barre du bas et le pied.
+
+use langues
+use icones
+use style
+use client/phosphore
+
+## Un titre découpé en mots, pour qu'ils s'allument l'un après l'autre.
+fn mots(titre) = split(titre " ").enumerate.map(fn([i mot]) = [span({class: "m" style: {"--i": i}} mot) " "])
+
+## Un titre de section et son texte.
+fn intro(titre texte) = div({class: "intro"} [h2(mots(titre)) p(texte)])
+
+fn _langues(t actuel classe) = nav({class: classe "aria-label": t.langues} langues.toutes.map(fn(autre) = a({
+  href: langues.lien(autre.code actuel)
+  hreflang: autre.code
+  lang: autre.code
+  "aria-current": if autre.code == t.code then "true" else ()
+  "aria-label": autre.nom_langue
+} upper(autre.code))))
+
+fn _entete(t actuel) = header({class: "entete"} [
+  a({class: "logo" href: langues.lien(t.code "/") "aria-label": "TERMINAL OS, {t.accueil}"} [icones.marque span({class: "logo-nom"} "TERMINAL OS")])
+  _langues(t actuel "langues")
+  island(phosphore.component {t: t.phosphore})
+])
+
+# La barre du bas, comme celle de tmux : une fenêtre par grande partie.
+fn _barre(t) = nav({class: "tmux" "aria-label": t.principal} [
+  span({class: "tmux-session" "aria-hidden": "true"} "[terminal-os]")
+  ..(enumerate(t.barre).map(fn([i [cible nom]]) = a({class: "fen-{cible}" href: langues.lien(t.code "/") + "#" + cible} [small("{i}:") span(nom)])))
+])
+
+# Un groupe du pied : un dossier et ses liens, comme les montre `tree`.
+fn _dossier(nom liens) = section({class: "dossier"} [
+  h2(nom + "/")
+  ul(liens.map(fn([texte adresse]) = li(a({href: adresse} texte))))
+])
+
+fn _pied(t actuel) = do
+  ici = fn(ancre) = langues.lien(t.code "/") + "#" + ancre
+  page_de = fn(chemin) = langues.lien(t.code chemin)
+  g = t.pied_groupes
+  footer({class: "pied"} [
+    div({class: "large"} [
+      p({class: "pied-invite" "aria-hidden": "true"} [span("~ $ ") span({class: "tape" style: {"--n": 14}} "tree terminal-os") span({class: "curseur"})])
+      div({class: "arbre"} [
+        _dossier(g[0] [
+          [t.pied_directions ici("directions")]
+          [t.pied_ios ici("ios")]
+          [t.pied_watch ici("watch")]
+          [t.pied_widgets ici("widgets")]
+          [t.pied_shell ici("shell")]
+          [t.pied_commandes ici("commandes")]
+          [t.pied_effets ici("effets")]
+          [t.pied_installer ici("installer")]
+        ])
+        _dossier(g[1] [
+          [t.pied_guide page_de("/documentation")]
+          [t.pied_compat page_de("/compatibilite")]
+          [t.pied_faq page_de("/faq")]
+          [t.pied_acces page_de("/documentation") + "#" + _ancre(t.pied_acces)]
+        ])
+        _dossier(g[2] [
+          [t.pied_journal page_de("/changelog")]
+          [t.pied_confid page_de("/confidentialite")]
+          [t.pied_credits page_de("/credits")]
+          [t.pied_contact page_de("/credits") + "#" + _ancre(t.pied_contact)]
+          [t.pied_plan "/sitemap.xml"]
+        ])
+        _dossier(g[3] [
+          [t.pied_langage "https://maxlestage.github.io/Rythme/"]
+          [t.pied_framework "https://maxlestage.github.io/Facile/"]
+          [t.pied_studio "https://maxlestage.github.io/RYFLOW/"]
+        ])
+        _dossier(g[4] [
+          [t.pied_github "https://github.com/maxlestage"]
+          [t.pied_code "https://github.com/maxlestage/TERMINAL-OS"]
+        ])
+        _dossier(g[5] langues.toutes.map(fn(autre) = [autre.nom_langue langues.lien(autre.code actuel)]))
+      ])
+      p({class: "geant" "aria-hidden": "true"} [
+        span(chars("TERMINAL").enumerate.map(fn([i c]) = span({class: "l" style: {"--i": i}} c)))
+        span(chars("OS").enumerate.map(fn([i c]) = span({class: "l" style: {"--i": i + 8}} c)))
+      ])
+      ol({class: "arret"} t.arret.enumerate.map(fn([i ligne]) = li({style: {"--i": i}} ligne)))
+      div({class: "pied-bas"} [
+        p(t.droits)
+        p(t.fait_avec)
+        p(t.marques)
+        a({class: "bouton" href: "#haut"} ["↑ " t.haut])
+      ])
+    ])
+    div({class: "extinction" "aria-hidden": "true"} h("i"))
+  ])
+end
+
+## L'ancre que `markdown` donne à un titre d'un mot : en minuscules, sans accents.
+fn _ancre(titre) = fold([["é" "e"] ["è" "e"] ["í" "i"] ["ó" "o"] ["á" "a"]] lower(titre) fn(texte [de vers]) = replace(texte de vers))
+
+## Les écrans de démarrage d'un iPhone : [largeur hauteur échelle], en points.
+demarrages = [[375 667 2] [414 896 2] [375 812 3] [390 844 3] [393 852 3] [402 874 3] [414 896 3] [420 912 3] [428 926 3] [430 932 3] [440 956 3]]
+
+_tetes = demarrages.map(fn([l h e]) = raw("<link rel=\"apple-touch-startup-image\" media=\"(device-width: {l}px) and (device-height: {h}px) and (-webkit-device-pixel-ratio: {e}) and (orientation: portrait)\" href=\"/static/img/demarrage-{l * e}x{h * e}.png\">"))
+
+## Une page entière. `r` : titre, description, chemin, et au besoin
+## `code` (le statut), `cache` (hors des moteurs) et `json_ld`.
+fn page_du_site(langue r contenu) = do
+  t = langues.textes(langue)
+  cache = unwrap_or(get(r "cache") false)
+  autres = langues.toutes.map(fn(autre) = [autre.code langues.absolu(langues.lien(autre.code r.chemin))])
+  page({
+    lang: langue
+    title: r.titre
+    description: r.description
+    url: if cache then () else langues.absolu(langues.lien(langue r.chemin))
+    image: langues.absolu("/static/img/partage-{langue}.png")
+    site_name: "TERMINAL OS"
+    locale: t.locale
+    theme_color: "#030a05"
+    icon: "/static/img/icone.svg"
+    manifest: langues.lien(langue "/manifest.webmanifest")
+    alternates: if cache then () else from_entries(autres + [["x-default" langues.absolu(langues.lien("en" r.chemin))]])
+    css: [style.adresse]
+    preload: ["/static/fonts/workbench.woff2" "/static/fonts/plex-mono.woff2"]
+    base_css: false
+    transitions: true
+    noindex: cache
+    status: unwrap_or(get(r "code") 200)
+    json_ld: unwrap_or(get(r "json_ld") ())
+    head: _tetes
+  } [
+    a({class: "saut" href: "#contenu"} t.aller)
+    span({id: "haut"})
+    _entete(t r.chemin)
+    main({id: "contenu"} contenu)
+    _pied(t r.chemin)
+    _barre(t)
+  ])
+end

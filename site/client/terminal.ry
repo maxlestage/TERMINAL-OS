@@ -1,0 +1,194 @@
+# Le terminal de l'accueil : un petit shell sur un système de fichiers d'exemple.
+# Une ligne de l'écran est [classe texte] ; une commande donne des lignes.
+
+type Message = Ecrire(texte) | Valider | Lancer(commande) | Touche(nom)
+
+rapides = ["help" "neofetch" "ls" "git log" "top" "ping crt.local" "theme amber" "rythme 6 * 7" "ssh watch" "clear"]
+
+ecrans = {green: "vert" amber: "ambre" unix: "unix" pixel: "pixel"}
+
+fichiers = {
+  "~": ["README.md" "src/" "themes/" "widgets/"]
+  "~/src": ["app.ry"]
+  "~/themes": ["amber.ry" "green.ry" "pixel.ry" "unix.ry"]
+  "~/widgets": ["battery.ry" "calendar.ry" "clock.ry" "cpu.ry" "focus.ry" "git.ry" "log.ry" "notifications.ry" "ram.ry" "weather.ry"]
+}
+
+fn _application(t) = "use ryflow/ui\n\nfn view() = ui.column(\{gap: 14\} [\n  ui.heading(\"TERMINAL OS\")\n  ui.paragraph(\"{t.code}\")\n])"
+
+## Le chemin demandé, depuis le dossier où l'on est.
+fn chemin(ici vers) = match vers
+  "" | "~" | "~/" | "/" -> "~"
+  "." -> ici
+  ".." | "../" -> if ici == "~" then "~" else join(take(split(ici "/") len(split(ici "/")) - 1) "/")
+  _ -> do
+    propre = remove_suffix(remove_prefix(vers "./") "/")
+    if starts_with(propre "~/") then propre else if starts_with(propre "../") then "~/" + remove_prefix(propre "../") else "{ici}/{propre}"
+  end
+end
+
+fn _existe(c) = do
+  parties = split(c "/")
+  parent = join(take(parties len(parties) - 1) "/")
+  contains(unwrap_or(get(fichiers parent) []) parties[-1])
+end
+
+fn _contenu("~/README.md" t) = t.lisezmoi
+fn _contenu("~/src/app.ry" t) = _application(t)
+fn _contenu(c _) = "name = \"{remove_suffix(split(c "/")[-1] ".ry")}\"\nversion = \"1.0.0\""
+
+fn _oui(texte) = lines(texte).map(fn(l) = ["" l])
+fn _non(texte) = [["faute" texte]]
+
+fn _ls(etat vers) = do
+  c = chemin(etat.dossier vers)
+  match get(fichiers c)
+    Some(noms) -> [["vif" join(noms "  ")]]
+    None -> if _existe(c) then _oui(vers) else _non("ls: {vers}: {etat.t.absent}")
+  end
+end
+
+fn _cat(etat vers) = do
+  c = chemin(etat.dossier vers)
+  if is_some(get(fichiers c)) then _non("cat: {vers}: {etat.t.dossier}")
+  else if _existe(c) then _oui(_contenu(c etat.t))
+  else _non("cat: {vers}: {etat.t.absent}")
+end
+
+fn _deux(n) = pad_left(text(n) 2 "0")
+
+fn _neofetch() = [
+  "┌──────────────┐"
+  "│ >_           │  visitor@tty1"
+  "│              │  TERMINAL OS 1.0"
+  "│   ▄▄▄  ▄▄▄   │  shell: rysh"
+  "│              │  web: FACILE"
+  "└──────┬┬──────┘  app: RYFLOW"
+  "   ▄▄▄▄██▄▄▄▄     lang: RYTHME"
+].map(fn(l) = ["vif" l])
+
+fn _git("status") = _oui("On branch main\nYour branch is ahead of 'origin/main' by 2 commits.\n\nnothing to commit, working tree clean")
+fn _git("branch") = [["vif" "* main"] ["" "  feature/watch"] ["" "  feature/widgets"]]
+fn _git("log") = [
+  ["" "* 9f2c1e4 (HEAD -> main) watch: sonar face"]
+  ["" "* 41b07aa widgets: focus timer"]
+  ["" "*   c8d3390 merge feature/icons"]
+  ["" "|\\"]
+  ["" "| * 77e1f02 icons: twelve pixel grid"]
+  ["" "|/"]
+  ["" "* 0a11ce5 first light"]
+]
+fn _git(autre) = _non("git: '{autre}' is not a git command. status, log, branch")
+
+fn _top() = [
+  ["vif" "  PID  %CPU  %MEM  COMMAND"]
+  ["" "    1   0.0   0.1  init"]
+  ["" "   42  12.4   3.8  phosphor"]
+  ["" "   64   8.1   2.2  scanlined"]
+  ["" "  101   4.0   1.9  widgets"]
+  ["" "  128   0.7   0.4  rysh"]
+]
+
+fn _ping(hote) = do
+  nom = if hote == "" then "crt.local" else take(hote 24)
+  [["" "PING {nom}"]] + [16 17 15].enumerate.map(fn([i ms]) = ["lent{i}" "64 bytes from {nom}: seq={i} time={ms} ms"]) + [["lent3" "3 packets transmitted, 3 received, 0% loss"]]
+end
+
+fn _rythme("" etat) = _non(etat.t.expression)
+fn _rythme(code _) = do
+  r = evaluate(if starts_with(code "print") then code else "print({code})")
+  if r.ok then _oui(trim(r.output)) else _non(first(lines(trim(r.errors))) |> unwrap_or("error"))
+end
+
+fn _vache(dit) = do
+  mots = if dit == "" then "moo" else take(dit 30)
+  trait = repeat("─" len(mots) + 2)
+  _oui(" ╭{trait}╮\n │ {mots} │\n ╰{trait}╯\n    \\  ^__^\n     \\ (oo)____\n       (__)    )\\\n          ||--||")
+end
+
+## Les lignes d'une commande. `cd`, `clear` et `theme`, qui changent l'état, sont dans `executer`.
+fn repondre(etat nom reste) = match nom
+  "help" | "aide" | "ayuda" | "man" | "?" -> etat.t.aide.flat_map(fn([c quoi]) = [["vif" c] ["" "  " + quoi]])
+  "ls" | "ll" | "dir" -> _ls(etat last(filter(split(reste " ") fn(m) = not starts_with(m "-"))) |> unwrap_or(""))
+  "cat" | "less" | "more" -> if reste == "" then _non("cat: ?") else _cat(etat reste)
+  "pwd" -> _oui(replace(etat.dossier "~" "/home/visitor"))
+  "whoami" -> _oui("visitor")
+  "uname" -> _oui("TERMINAL-OS 1.0 phosphor wasm32")
+  "date" -> do
+    n = now()
+    _oui("{n.year}-{_deux(n.month)}-{_deux(n.day)} {_deux(n.hour)}:{_deux(n.minute)}:{_deux(n.second)}")
+  end
+  "uptime" -> _oui("up 42 years, 1 user, load average: 0.42, 0.19, 0.84")
+  "echo" -> _oui(reste)
+  "neofetch" | "fastfetch" -> _neofetch()
+  "git" -> _git(if reste == "" then "status" else split(reste " ")[0])
+  "top" | "htop" | "ps" -> _top()
+  "ping" -> _ping(reste)
+  "ssh" -> enumerate(etat.t.montre).map(fn([i l]) = ["lent{i}" l])
+  "rythme" -> _rythme(reste etat)
+  "cowsay" -> _vache(reste)
+  "history" -> enumerate(etat.histoire).map(fn([i c]) = ["" "{pad_left(text(i + 1) 4)}  {c}"])
+  "sudo" -> _non(etat.t.sudo)
+  "exit" | "logout" | "shutdown" -> _oui(etat.t.adieu)
+  _ -> _non("{take(nom 24)}: {etat.t.inconnue}")
+end
+
+fn _invite(dossier) = "{dossier} $"
+
+fn _accueil(t) = [["vif" t.accueil[0]] ["" t.accueil[1]]]
+
+fn executer(etat saisie) = do
+  commande = trim(saisie)
+  [nom reste] = match split_once(commande " ")
+    Some([a b]) -> [lower(a) trim(b)]
+    _ -> [lower(commande) ""]
+  end
+  echo = [["invite" "{_invite(etat.dossier)} {commande}"]]
+  base = {..etat saisie: "" rang: 0 histoire: if commande == "" then etat.histoire else last(etat.histoire + [commande] 50)}
+  ecrit = fn(lignes) = {..base lignes: last(etat.lignes + echo + lignes 120)}
+  match nom
+    "" -> ecrit([])
+    "clear" | "cls" -> {..base lignes: []}
+    "reboot" -> {..base dossier: "~" lignes: [["lent0" "Phosphor ... OK"] ["lent1" "Memory 65536 KB ... OK"] ["lent2" "Mounting ~ ... OK"]] + _accueil(etat.t)}
+    "cd" -> do
+      c = chemin(etat.dossier reste)
+      if is_some(get(fichiers c)) then {..ecrit([]) dossier: c} else ecrit(_non("cd: {reste}: {etat.t.absent}"))
+    end
+    "theme" -> match get(ecrans lower(reste))
+      Some(ecran) -> with_effects(ecrit([["vif" "{etat.t.theme_mis} {lower(reste)}"]]) [save("phosphore" ecran)])
+      None -> ecrit(_oui(etat.t.themes))
+    end
+    _ -> ecrit(repondre(base nom reste))
+  end
+end
+
+## La commande d'il y a `rang` commandes, ou une ligne vide.
+fn _rappeler(etat rang) = do
+  n = constrain(rang 0 len(etat.histoire))
+  {..etat rang: n saisie: if n == 0 then "" else etat.histoire[len(etat.histoire) - n]}
+end
+
+fn init(props) = {t: props.t saisie: "" dossier: "~" histoire: [] rang: 0 lignes: _accueil(props.t)}
+
+fn update(etat message) = match message
+  Ecrire(texte) -> {..etat saisie: take(texte 200)}
+  Valider -> executer(etat etat.saisie)
+  Lancer(commande) -> executer(etat commande)
+  Touche("ArrowUp") -> _rappeler(etat etat.rang + 1)
+  Touche("ArrowDown") -> _rappeler(etat etat.rang - 1)
+  Touche(_) -> etat
+end
+
+fn view(etat) = div({class: "shell-ilot"} [
+  div({class: "shell-ecran" role: "log" tabindex: "0" "aria-label": "Terminal"} [
+    div({class: "shell-lignes"} etat.lignes.map(fn([classe texte]) = div({class: "ligne {classe}"} if texte == "" then " " else texte)))
+  ])
+  form({class: "shell-saisie" on_submit: Valider} [
+    label({for: "commande" class: "shell-invite"} [span({class: "cache"} etat.t.label) span({"aria-hidden": "true"} _invite(etat.dossier))])
+    h("input" {id: "commande" name: "commande" type: "text" value: etat.saisie autocomplete: "off" autocapitalize: "none" autocorrect: "off" spellcheck: "false" enterkeyhint: "go" on_input: Ecrire on_keydown: Touche})
+    button({type: "submit"} etat.t.envoyer)
+  ])
+  div({class: "shell-rapides"} rapides.map(fn(c) = button({type: "button" on_click: Lancer(c)} c)))
+])
+
+component = {name: "terminal" init update view}

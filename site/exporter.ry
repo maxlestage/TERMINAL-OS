@@ -1,0 +1,112 @@
+# Écrit le site en fichiers, pour GitHub Pages : chaque page, la feuille de
+# style, les îlots, la PWA et les images, dans dist/.
+#
+#   rythme site/exporter.ry
+#
+# BASE (/TERMINAL-OS sans elle) est le dossier où GitHub Pages sert le site :
+# chaque adresse qui commence par `/` le reçoit devant elle. ORIGINE est le
+# domaine. Il faut `facile` et `curl`.
+
+base = unwrap_or(env("BASE") "/TERMINAL-OS")
+origine = unwrap_or(env("ORIGINE") "https://maxlestage.github.io")
+port = unwrap_or(env("PORT") "3999")
+sortie = unwrap_or(env("SORTIE") "dist")
+hote = "http://127.0.0.1:{port}"
+
+# Le serveur s'arrête quand ce fichier apparaît : `cancel` n'arrêterait pas le programme.
+arret = "{sortie}/.arret"
+veille = "facile serve site & n=0; while [ $n -lt 1200 ] && [ ! -e \"$ARRET\" ]; do sleep 0.1; n=$((n+1)); done; kill $!; rm -f \"$ARRET\""
+
+async fn servir(adresse numero) = run(["sh" "-c" veille] {seconds: 600 env: {SITE_URL: adresse PORT: numero WEB_CONCURRENCY: "1" ARRET: arret}})
+
+fn attendre(essais) = match http_get("{hote}/robots.txt")
+  Ok(_) -> true
+  Err(_) -> if essais == 0 then fail("le site ne répond pas sur {hote}") else do
+    sleep(0.25)
+    attendre(essais - 1)
+  end
+end
+
+fn exige(resultat quoi) = match resultat
+  Ok(valeur) -> valeur
+  Err(pourquoi) -> fail("{quoi} : {pourquoi}")
+end
+
+## Le dossier d'un fichier, créé s'il manque.
+fn preparer(chemin) = do
+  parties = split_path(chemin)
+  exige(create_folder(join_path(take(parties len(parties) - 1))) chemin)
+end
+
+fn ecrire(chemin texte)
+  fichier = "{sortie}/{chemin}"
+  preparer(fichier)
+  exige(write_file(fichier texte) fichier)
+end
+
+fn lire(adresse) = exige(http_get(hote + adresse) adresse)
+
+## Une adresse telle quelle, octet par octet (WebAssembly, images).
+fn telecharger(adresse)
+  fichier = sortie + adresse
+  preparer(fichier)
+  exige(run(["curl" "-fsS" "-o" fichier hote + adresse]) adresse)
+end
+
+## Les pages : leurs liens, leurs fichiers, et l'écran entier d'un téléphone à encoche.
+fn placer_page(html) = html
+  |> replace_all("\\b(href|src|data-src|action)=\"/([^/]|\\b)" "$1=\"{base}/$2")
+  |> replace_all("\\b(href|src|data-src|action)=\"/\"" "$1=\"{base}/\"")
+  |> replace("register(\"/sw.js\")" "register(\"{base}/sw.js\")")
+  |> replace("width=device-width, initial-scale=1" "width=device-width, initial-scale=1, viewport-fit=cover")
+
+## Les scripts de FACILE : l'adresse de ses propres fichiers.
+fn placer_script(js) = replace_all(js "([\"'`])/_facile/" "$1{base}/_facile/")
+
+## Toutes les adresses entre guillemets : le manifeste, les listes du service worker.
+fn placer_listes(texte) = replace_all(texte "\"/([^\"]*)\"" "\"{base}/$1\"")
+
+fn placer_worker(js) = js.lines.map(fn(l) = if l.starts_with("const PRECACHE") or l.starts_with("const OFFLINE") then placer_listes(l) else l).join("\n")
+
+# Un serveur oublié sur ce port donnerait un ancien site.
+match http_get("{hote}/robots.txt")
+  Ok(_) -> fail("le port {port} est déjà pris")
+  Err(_) -> ()
+end
+
+exige(create_folder(sortie) sortie)
+serveur = servir(origine + base port)
+attendre(120)
+
+plan = lire("/sitemap.xml")
+pages = captures_all(plan "<loc>([^<]+)</loc>").map(fn(c) = c[1].remove_prefix(origine + base))
+for page in pages do ecrire(if page.ends_with("/") then "{page}index.html" else "{page}.html" placer_page(lire(page)))
+ecrire("404.html" placer_page(exige(run(["curl" "-sS" "{hote}/page-perdue"]) "la page 404")))
+ecrire("hors-ligne.html" placer_page(lire("/hors-ligne")))
+ecrire("sitemap.xml" plan)
+ecrire("robots.txt" lire("/robots.txt"))
+ecrire(".nojekyll" "")
+for m in ["/manifest.webmanifest" "/en/manifest.webmanifest" "/es/manifest.webmanifest"] do ecrire(m placer_listes(lire(m)))
+
+worker = lire("/sw.js")
+ecrire("sw.js" placer_worker(worker))
+
+# Ce que l'application garde à l'installation doit exister : la liste du
+# service worker dit quoi écrire.
+garde = worker.lines |> find(fn(l) = l.starts_with("const PRECACHE")) |> unwrap_or("")
+
+for [_ adresse] in captures_all(garde "\"(/[^\"]+)\"") do
+  if adresse.ends_with(".js") then ecrire(adresse placer_script(lire(adresse)))
+  if adresse.ends_with(".css") then ecrire(adresse lire(adresse))
+  if adresse.starts_with("/_facile/") and not adresse.ends_with(".js") and not adresse.ends_with(".css") then telecharger(adresse)
+end
+
+for fichier in exige(find_files("site/public" "*") "site/public") do
+  cible = "{sortie}/static/{fichier.remove_prefix("site/public/")}"
+  preparer(cible)
+  exige(copy_file(fichier cible) cible)
+end
+
+exige(write_file(arret "") arret)
+await serveur
+print("{len(exige(find_files(sortie "*") sortie))} fichiers dans {sortie}, pour {origine}{base}/")

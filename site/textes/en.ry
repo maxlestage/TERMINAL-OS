@@ -1,0 +1,302 @@
+# The texts of the site in English. A field added here must also be in
+# fr.ry and es.ry: the tests check it.
+
+textes = {
+  code: "en"
+  nom_langue: "English"
+  locale: "en_US"
+  titre: "TERMINAL OS · The retro terminal theme for iPhone and Apple Watch"
+  description: "A complete theme for developers: iPhone screens, Apple Watch faces, widgets, icons and UNIX commands, drawn like an eighties terminal."
+
+  aller: "Skip to content"
+  langues: "Languages"
+  principal: "Main navigation"
+  accueil: "home"
+  phosphore: {titre: "Screen phosphor" noms: ["Green" "Amber" "Unix" "Pixel"]}
+  barre: [["boot" "boot"] ["ios" "ios"] ["watch" "watch"] ["widgets" "widgets"] ["shell" "shell"]]
+
+  bios: [
+    ["TERMINAL OS BIOS 1.0" ""]
+    ["Phosphor P1" "OK"]
+    ["Memory" "KB OK"]
+    ["Display 0: iPhone" "OK"]
+    ["Display 1: Apple Watch" "OK"]
+  ]
+  accroche: "Your iPhone and Apple Watch, like it's 1984."
+  chapeau: "A complete theme for developers: screens, icons, widgets, faces and commands, drawn like a terminal. The app is on its way, written with RYFLOW."
+  ouvrir_shell: "Open the terminal"
+  choisir: "Pick a screen"
+
+  directions_titre: "Four screens, one system"
+  directions_texte: "Tap a monitor: the whole site switches tubes, and remembers it on your next visit."
+  directions: [
+    ["CRT Green" "Phosphor green, deep black, scanlines."]
+    ["Amber Mode" "The amber of office terminals, easy on the eyes at night."]
+    ["Classic Unix" "Beveled windows, panels and commands."]
+    ["Pixel Future" "Pixel art and frame-by-frame animation."]
+  ]
+  activer: "Switch on"
+  allume: "Switched on"
+
+  ios_titre: "The iPhone boots in text mode"
+  ios_texte: "Change the screen, the wallpaper and the icons: each setting works with all the others."
+  ios_ecran: "Screen"
+  ios_ecrans: ["Locked" "Home" "Controls"]
+  ios_fond: "Wallpaper"
+  ios_fonds: ["Raster" "Stars" "Hills" "Hex"]
+  ios_icone: "Icons"
+  ios_icones: ["Outline" "Solid" "Bare"]
+  ios_points: [
+    ["Lock Screen" "The time in terminal characters, notifications as log lines, a prompt instead of a button."]
+    ["Home Screen" "Sixteen icons drawn on a twelve-pixel grid, and widgets that talk like `top`."]
+    ["Control Center" "Checkboxes written in text and gauges made of blocks, readable at a glance."]
+    ["Wallpapers" "Four families, animated here, planned as still images for the iPhone."]
+  ]
+  tel: {
+    jour: "Tuesday, January 24"
+    notifs: [["git" "3 commits on main"] ["ci" "tests passed in 41 s"] ["cron" "backup complete"]]
+    deverrouiller: "swipe to open"
+    apps: ["Shell" "Git" "Files" "SSH" "Monitor" "Mail" "Calendar" "Notes" "Camera" "Music" "Settings" "Maps"]
+    controles: [["airplane" "0"] ["wifi" "1"] ["bluetooth" "1"] ["cellular" "1"]]
+    jauges: [["light" 7] ["volume" 4]]
+    boutons: ["torch" "timer" "math" "camera"]
+  }
+
+  watch_titre: "Six faces for your wrist"
+  watch_texte: "Concept faces, with their complications. On a real watch the theme will come as complications and widgets: watchOS keeps faces to Apple."
+  cadrans: [
+    ["Login" "The time, after a prompt."]
+    ["Processes" "CPU, memory and battery in three rings."]
+    ["Binary" "Hours, minutes and seconds in base 2."]
+    ["Sonar" "Your meetings show up as echoes."]
+    ["Hands" "A watch drawn in pixels."]
+    ["Load" "Your day as a load graph."]
+  ]
+
+  widgets_titre: "Ten widgets, all running"
+  widgets_texte: "The time and the calendar are yours. The other values are examples, computed in the page."
+  w: {
+    horloge: "clock" cpu: "cpu" ram: "ram" batterie: "battery" meteo: "weather" calendrier: "calendar"
+    git: "git" focus: "focus" terminal: "log" notifs: "notifications"
+    jours: ["m" "t" "w" "t" "f" "s" "s"]
+    mois: ["January" "February" "March" "April" "May" "June" "July" "August" "September" "October" "November" "December"]
+    ciel: "sunny spells"
+    libre: "free"
+    reste: "2 d 4 h"
+    commits: "commits over 16 weeks"
+    lancer: "Start"
+    pause: "Pause"
+    remise: "Back to 25:00"
+    fini: "Done. Look up from the screen."
+    travail: "one 25-minute block"
+    lignes: ["sshd: session opened" "cron: backup started" "git: 3 objects received" "kernel: clock synced" "ci: 214 tests passed" "dhcp: lease renewed" "cron: backup complete" "sshd: session closed"]
+    messages: [["ci" "The deployment is live."] ["git" "A review is waiting for you."] ["calendar" "Team catch-up at 14:00."]]
+  }
+
+  shell_titre: "A real shell, in the page"
+  shell_texte: "Type a command or tap one. There is no server behind it: everything runs in your browser, in RYTHME."
+  shell: {
+    label: "Command"
+    envoyer: "Enter"
+    accueil: ["TERMINAL OS 1.0 (tty1)" "Type help for the list of commands."]
+    aide: [
+      ["ls, cd, cat, pwd" "move around and read files"]
+      ["git status, git log" "the state of the sample repository"]
+      ["top, ps, uptime" "processes"]
+      ["ping, ssh watch" "the network"]
+      ["theme amber" "change the screen: green, amber, unix, pixel"]
+      ["rythme 6 * 7" "run some RYTHME"]
+      ["neofetch, date, echo" "the system"]
+      ["history, clear, reboot" "the session"]
+    ]
+    inconnue: "command not found. Try help."
+    absent: "no such file or directory"
+    dossier: "is a directory"
+    themes: "Themes: green, amber, unix, pixel"
+    theme_mis: "Screen switched on:"
+    sudo: "visitor is not in the sudoers file. This incident will be reported."
+    montre: ["Connecting to watch.local…" "Welcome to the wrist. 1 screen, 2 buttons, 0 keyboards." "Connection closed."]
+    adieu: "There is no way out: this is your phone."
+    expression: "Give an expression: rythme 6 * 7"
+    lisezmoi: "TERMINAL OS\n\nA terminal theme for iPhone and Apple Watch.\nFour screens, ten widgets, six faces.\nThe app is being written with RYFLOW."
+    code: "Hello, developer"
+  }
+  commandes_titre: "The commands of the theme"
+  commandes: [
+    ["Files" [["ls -la" "list everything, hidden files too"] ["cd -" "go back to the previous folder"] ["find . -name \"*.ry\"" "search by name"] ["du -sh *" "the size of each item"] ["tail -f app.log" "follow a log"]]]
+    ["Processes" [["ps aux" "every process"] ["top" "the hungriest ones, live"] ["kill -15 PID" "ask it to stop"] ["nohup cmd &" "keep going after you log out"] ["jobs" "the tasks of this shell"]]]
+    ["Network" [["ping -c 3 host" "is the machine answering?"] ["curl -I url" "headers only"] ["dig domain" "ask the DNS"] ["ss -tulpn" "open ports"] ["traceroute host" "the path of the packets"]]]
+    ["SSH" [["ssh user@host" "open a session"] ["ssh-keygen -t ed25519" "create a key"] ["scp f user@host:" "copy a file"] ["ssh -L 8080:localhost:80 host" "a local tunnel"]]]
+    ["Git" [["git status -sb" "the state, in short"] ["git switch -c name" "create a branch"] ["git log --oneline" "compact history"] ["git stash" "put changes aside"] ["git bisect start" "find the faulty commit"]]]
+    ["Monitoring" [["uptime" "the load average"] ["df -h" "space left on disks"] ["free -h" "free memory"] ["journalctl -f" "the system log"] ["watch -n 1 cmd" "run again every second"]]]
+    ["Shortcuts" [["Ctrl + R" "search the history"] ["Ctrl + A / E" "start, end of the line"] ["Ctrl + W" "delete a word"] ["Ctrl + L" "clear the screen"] ["!!" "repeat the last command"]]]
+  ]
+
+  effets_titre: "Every pixel knows how to move"
+  effets_texte: "Ten effects make up the theme. They all stop if your device asks for less motion."
+  effets: ["Cursor" "BIOS start" "UNIX boot" "CRT window" "Scanlines" "Glitch" "Transition" "Parallax" "Scrolling" "On touch"]
+  effet_boot: ["network" "clock" "shell"]
+  effet_touche: "Tap me"
+
+  installer_titre: "Install this site"
+  installer_texte: "It opens full screen, with its own icon and splash screen, even without a network."
+  installer: [
+    ["iPhone and iPad" ["Open this page in Safari." "Tap Share." "Choose Add to Home Screen."]]
+    ["Android" ["Open this page in Chrome." "Tap the ⋮ menu." "Choose Install app."]]
+  ]
+  suite_titre: "The app is coming"
+  suite_texte: "This site presents the theme. The app that will bring the wallpapers, widgets and complications is developed separately, with RYFLOW."
+  suite_lien: "Discover RYFLOW"
+  suite_journal: "Follow the progress"
+
+  arret: ["Shutdown requested by the visitor" "Syncing disks" "Screen off. Good night."]
+  pied_groupes: ["features" "documentation" "project" "ecosystem" "networks" "languages"]
+  pied_ios: "iPhone screens"
+  pied_watch: "Apple Watch"
+  pied_widgets: "Widgets"
+  pied_shell: "Terminal"
+  pied_commandes: "Commands"
+  pied_effets: "Animations"
+  pied_directions: "The four screens"
+  pied_installer: "Install the site"
+  pied_guide: "Theme guide"
+  pied_compat: "Compatibility"
+  pied_faq: "Frequent questions"
+  pied_acces: "Accessibility"
+  pied_journal: "Changelog"
+  pied_confid: "Privacy"
+  pied_credits: "Credits"
+  pied_contact: "Contact"
+  pied_plan: "Sitemap"
+  pied_langage: "RYTHME, the language"
+  pied_framework: "FACILE, the framework"
+  pied_studio: "RYFLOW, the app workshop"
+  pied_github: "GitHub"
+  pied_code: "Site source"
+  haut: "Back to top"
+  droits: "© 2026 Maxime Nathan Lestage. All rights reserved."
+  fait_avec: "Written entirely in RYTHME, with FACILE."
+  marques: "iPhone, Apple Watch, iOS and watchOS are trademarks of Apple Inc. This project is not affiliated with Apple."
+
+  sommaire: "On this page"
+  guide_corps: "## What TERMINAL OS is
+
+TERMINAL OS is a theme: a set of wallpapers, icons, widgets, complications and settings that belong together. This site shows the complete design. The app that will install it is developed separately, with RYFLOW.
+
+## The four screens
+
+- **CRT Green**: a green close to P1 phosphor, on a barely tinted black. This is the default screen.
+- **Amber Mode**: the amber of P3 phosphor, softer in the evening.
+- **Classic Unix**: a light desktop with beveled windows, no glow and no scanlines. It is also the easiest to read in sunlight.
+- **Pixel Future**: a video game palette and stepped edges.
+
+Choose at the top of any page. Your browser keeps the choice.
+
+## The iPhone screens
+
+The Lock Screen replaces bubbles with log lines. The Home Screen places sixteen icons on a twelve-pixel grid. The Control Center writes its checkboxes as text. Wallpapers come in four families: raster, stars, hills and hex.
+
+## Apple Watch
+
+The six faces are concepts. Their parts (rings, graph, next meeting) are designed to become complications and Smart Stack widgets.
+
+## The widgets
+
+Clock, CPU, memory, battery, weather, calendar, Git, focus, log and notifications. On this site the clock, the calendar and the focus timer really work. The rest shows sample values.
+
+## The terminal
+
+The terminal on the home page understands about twenty commands. `theme pixel` changes the screen of the site, and `rythme 6 * 7` runs a RYTHME expression in the page. The up and down arrows bring back earlier commands.
+
+## Accessibility
+
+- Every animation stops when the device asks for less motion.
+- Text keeps a contrast of at least 4.5 to 1 on all four screens.
+- Everything works from the keyboard, and every touch target is at least 44 pixels.
+- Without JavaScript, the texts, the screens and the iPhone settings still work.
+
+## How the site is made
+
+Pages, styles, drawings, demos and export are written in RYTHME, with FACILE. The pixel drawings are grids of text turned into paths."
+  compat_intro: "What a theme is allowed to do on an iPhone and an Apple Watch, and what remains a concept."
+  compat_tetes: ["Element" "How" "Status"]
+  compat: [
+    ["Wallpapers" "Images to save in Photos, then to pick in Settings." "oui"]
+    ["Icons" "Placed one by one with the Shortcuts app: iOS does not let an app change the icons of others." "partiel"]
+    ["Home Screen widgets" "Provided by the app." "oui"]
+    ["Lock Screen widgets" "Provided by the app, in Apple's formats." "oui"]
+    ["Control Center" "Buttons from the app, starting with iOS 18. The rest of the panel does not change." "partiel"]
+    ["Complications" "Provided by the Apple Watch app." "oui"]
+    ["Complete faces" "watchOS only accepts Apple's own faces." "non"]
+    ["Startup and system font" "Out of reach for apps." "non"]
+  ]
+  compat_etats: {oui: "Possible" partiel: "In part" non: "Concept"}
+  compat_corps: "## This site
+
+The site reads well in every current browser, from 320 pixels wide. Scroll-linked animations need a recent browser (Safari 26, Chrome 115 or later). Elsewhere the content simply shows without them.
+
+## What the site cannot do
+
+A website does not modify iOS and does not install a face on a watch. This one presents the theme, nothing more."
+  faq: [
+    ["Can I install the theme today?" "Not yet. This site shows the complete concept. The app is developed separately, with RYFLOW. The changelog will say when it is ready."]
+    ["Then why install the site?" "To have it full screen and without a network: the terminal, the widgets and the four screens work offline."]
+    ["Do I need to jailbreak my iPhone?" "No. The theme stays within what Apple allows: wallpapers, shortcuts, widgets, Control Center buttons and complications."]
+    ["Will I get the faces on my watch?" "Not as they are. watchOS only accepts Apple's own faces. The theme will come as complications and widgets."]
+    ["Do the icons keep their badges?" "No. An icon placed with Shortcuts opens the app, but does not show the number of notifications."]
+    ["Is the terminal a real shell?" "It really answers, in the page, over a small sample file system. It touches neither your device nor a server."]
+    ["The animations bother me. What can I do?" "Turn on Reduce Motion in the accessibility settings of your device: the site stops them all."]
+    ["What about Android?" "This site also installs on Android. The theme itself is designed for iPhone and Apple Watch."]
+  ]
+  journal_intro: "The versions of the site and the theme, newest first."
+  journal: [
+    ["1.0.0" "28 December 2026" ["The site in French, English and Spanish." "Four screens: CRT Green, Amber Mode, Classic Unix, Pixel Future." "Six faces, ten widgets, sixteen icons and a terminal." "Install on the Home Screen and offline reading."]]
+  ]
+  journal_apres: "Coming next"
+  journal_suite: ["The app, written with RYFLOW." "Wallpapers sized for each iPhone." "Complications for Apple Watch."]
+  confid_corps: "## What this site does not do
+
+No ads, no trackers, no analytics, no cookies. Fonts, scripts and styles all come from this site.
+
+## What stays on your device
+
+The site keeps in your browser the screen you picked (green, amber, Unix or pixel) and a copy of its pages, to work without a network. What you type in the terminal stays in the page and disappears when you close it. To erase everything, delete the data of this site in your browser settings.
+
+## The host
+
+The site is hosted by GitHub Pages (GitHub, Inc.). Like any host, GitHub receives the IP address of visitors and may keep it in its logs.
+
+## Your rights
+
+The author of the site receives no data about you."
+  credits_corps: "## Design
+
+TERMINAL OS is a project by Maxime Nathan Lestage.
+
+## Tools
+
+- [RYTHME](https://maxlestage.github.io/Rythme/), the language of the site.
+- [FACILE](https://maxlestage.github.io/Facile/), the web framework.
+- [RYFLOW](https://maxlestage.github.io/RYFLOW/), for the app to come.
+
+## Typefaces
+
+- **Workbench**, by Jens Kutilek and the Homecomputer Fonts project, after the Amiga screen.
+- **Departure Mono**, by Helena Zhang.
+- **IBM Plex Mono**, by IBM.
+
+All three are under the SIL Open Font License.
+
+## Drawings
+
+The icons, the faces, the landscape and the Lissajous figure were drawn for this site.
+
+## Contact
+
+A question, an idea, a mistake: open an issue on [the project page](https://github.com/maxlestage/TERMINAL-OS/issues)."
+  perdu_titre: "Sector not found"
+  perdu_texte: "This page is not on the disk."
+  perdu_bouton: "Back to the home page"
+  hors_titre: "No carrier"
+  hors_texte: "You are offline. Pages you already loaded can still be read."
+}

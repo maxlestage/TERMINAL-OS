@@ -1,0 +1,79 @@
+name: Site
+
+# Vérifie, teste et publie le site sur GitHub Pages à chaque changement de
+# master, ou à la demande : onglet Actions → Site → Run workflow.
+# À faire une fois : Settings → Pages → Source → « GitHub Actions ».
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # Les dernières versions de RYTHME et de FACILE, celles de leur branche master.
+      - name: Dernières versions
+        id: versions
+        run: |
+          rythme=$(git ls-remote https://github.com/maxlestage/Rythme refs/heads/master | cut -f1)
+          facile=$(git ls-remote https://github.com/maxlestage/Facile refs/heads/master | cut -f1)
+          test -n "$rythme" && test -n "$facile"
+          echo "rythme=$rythme" >> "$GITHUB_OUTPUT"
+          echo "facile=$facile" >> "$GITHUB_OUTPUT"
+
+      - name: Outils déjà compilés
+        id: outils
+        uses: actions/cache@v6
+        with:
+          path: ~/outils
+          key: outils-${{ runner.os }}-${{ runner.arch }}-${{ steps.versions.outputs.rythme }}-${{ steps.versions.outputs.facile }}
+
+      - name: Compiler RYTHME et FACILE
+        if: steps.outils.outputs.cache-hit != 'true'
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          cargo install --locked --root ~/outils --git https://github.com/maxlestage/Rythme --rev ${{ steps.versions.outputs.rythme }} rythme
+          cargo install --locked --root ~/outils --git https://github.com/maxlestage/Facile --rev ${{ steps.versions.outputs.facile }} facile
+
+      - run: echo "$HOME/outils/bin" >> "$GITHUB_PATH"
+
+      - name: Vérifier et tester
+        run: |
+          rythme --version
+          facile --version
+          rythme fmt --check site
+          facile check site
+          facile test site
+
+      - name: Écrire les pages
+        run: rythme site/exporter.ry
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v5

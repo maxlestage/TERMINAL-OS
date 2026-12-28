@@ -1,0 +1,178 @@
+# L'iPhone et les six montres. Dans un appareil, tout se mesure en `cqw` :
+# le dessin garde ses proportions à toutes les tailles.
+
+regles = {
+  ".ios-grille": {
+    display: "grid" gap: "1.75rem"
+    "& .intro": {margin_bottom: 0}
+  }
+  ".tel": {
+    justify_self: "center" width: "min(13.5rem, 100%)" aspect_ratio: "9 / 19" padding: ".45rem" border_radius: "2.2rem" background: "linear-gradient(135deg, #59605c, #1b1e1d 40%, #3a3f3d)" box_shadow: "0 0 0 1px #000, 0 1.5rem 3rem rgb(0 0 0 / .45)"
+  }
+  ".tel-verre": {position: "relative" width: "100%" height: "100%" overflow: "hidden" border_radius: "1.8rem" background: "var(--fond)" color: "var(--vif)" container_type: "inline-size" isolation: "isolate"}
+  ".tel-etat": {position: "absolute" z_index: 3 inset: "4.2cqw 8cqw auto" display: "flex" justify_content: "space-between" align_items: "center" font: "400 4.6cqw/1 var(--ecran)"}
+  ".tel-ile": {width: "28cqw" height: "7.5cqw" border_radius: "4cqw" background: "#000"}
+  ".tel-balai": {position: "absolute" z_index: 4 inset: 0 background: "linear-gradient(transparent 46%, var(--vif) 50%, transparent 50.5%)" background_size: "100% 200%" opacity: ".13" animation: "tel-balai 6s linear infinite" pointer_events: "none"}
+
+  ".tel-ecran": {position: "absolute" z_index: 2 inset: "17cqw 0 0" padding: "0 6cqw 6cqw" display: "none" font: "400 5cqw/1.4 var(--ecran)"}
+  ".tel:has(~ .ios-choix #ecran-0:checked) .ecran-verrou, .tel:has(~ .ios-choix #ecran-1:checked) .ecran-accueil, .tel:has(~ .ios-choix #ecran-2:checked) .ecran-commandes": {display: "flex" flex_direction: "column" animation: "ecran-crt .5s steps(14) both"}
+
+  # Verrouillage
+  ".ecran-verrou": {align_items: "center"}
+  ".tel-jour": {margin_top: "9cqw" background: "var(--fond)" padding_inline: "2cqw"}
+  ".tel-heure": {font: "400 33cqw/1 var(--titre)" text_shadow: "var(--halo)" animation: "bave 6s 1s infinite"}
+  ".tel-notifs": {
+    width: "100%" margin_top: "10cqw" display: "grid" gap: "2.5cqw"
+    "& li": {padding: "2.6cqw 3cqw" border: "1px solid var(--trait)" background: "var(--fond2)" color: "var(--encre)" animation: "notif .5s steps(10) both" animation_delay: "calc(.5s + var(--i) * .35s)"}
+    "& strong": {font_weight: 400 color: "var(--vif)"}
+  }
+  ".ecran-verrou .tel-invite": {margin_top: "auto" align_self: "start" background: "var(--fond)" padding: "1cqw 2cqw"}
+  ".tel-glisser": {margin_top: "5cqw" background: "var(--fond)" padding_inline: "2cqw" animation: "souffle 2.4s ease-in-out infinite"}
+
+  # Accueil
+  ".tel-widget": {
+    margin_top: "3cqw" padding: "3cqw" border: "1px solid var(--trait)" background: "var(--fond2)" display: "flex" align_items: "flex-end" justify_content: "space-between" height: "25cqw"
+  }
+  ".mini-barres": {display: "flex" align_items: "flex-end" gap: "1.2cqw" height: "100%" "& i": {width: "2.4cqw" height: "100%" background: "var(--vif)" transform_origin: "bottom" animation: "barre 1.7s steps(6) infinite alternate" animation_delay: "calc(var(--i) * -.37s)"}}
+  ".tel-apps": {
+    display: "grid" grid_template_columns: "repeat(4, minmax(0, 1fr))" gap: "4.5cqw 3cqw" margin_top: "6cqw"
+    "& li": {display: "grid" justify_items: "center" gap: "1cqw" animation: "app .4s steps(5) both" animation_delay: "calc(var(--i) * .05s)"}
+    "& small": {font_size: "3.9cqw" line_height: 1.2 color: "var(--encre)" background: "var(--fond)" padding_inline: ".8cqw" white_space: "nowrap"}
+  }
+  ".app": {display: "block" width: "100%" aspect_ratio: 1 padding: "3cqw" background: "var(--fond2)" border: "1px solid var(--vif)" color: "var(--vif)"}
+  ".tel-dock": {margin_top: "auto" display: "grid" grid_template_columns: "repeat(4, minmax(0, 1fr))" gap: "3cqw" padding: "3cqw" border: "1px solid var(--trait)" background: "var(--fond2)"}
+  ".tel:has(~ .ios-choix #icone-1:checked) .app": {background: "var(--vif)" color: "var(--sur)" "& .px2": {fill: "var(--sur)"}}
+  ".tel:has(~ .ios-choix #icone-2:checked) .app": {background: "transparent" border_color: "transparent" padding: 0 filter: "drop-shadow(0 0 1cqw var(--fond))"}
+
+  # Commandes
+  ".tel-cases": {display: "grid" gap: "2cqw" margin_top: "4cqw" font_size: "6cqw" "& li": {padding: "2.2cqw 3cqw" border: "1px solid var(--trait)" background: "var(--fond2)" color: "var(--doux)"} "& .mis": {color: "var(--vif)" border_color: "var(--vif)"}}
+  ".tel-jauges": {display: "grid" gap: "3cqw" margin_top: "5cqw" padding: "3cqw" border: "1px solid var(--trait)" background: "var(--fond2)" color: "var(--encre)" "& p": {display: "grid" gap: "1cqw"}}
+  ".tel-blocs": {display: "flex" gap: "1cqw" "& i": {flex: 1 height: "6cqw" border: "1px solid var(--vif)"} "& .on": {background: "var(--vif)" animation: "souffle 2s steps(4) infinite"}}
+  ".tel-boutons": {display: "grid" grid_template_columns: "1fr 1fr" gap: "2cqw" margin_top: "4cqw" "& li": {display: "grid" place_items: "center" min_height: "15cqw" border: "1px solid var(--trait)" background: "var(--fond2)" color: "var(--encre)"}}
+  ".ecran-commandes .tel-invite": {margin_top: "auto" padding: "3cqw" border: "1px solid var(--trait)" background: "var(--fond2)" display: "flex" justify_content: "space-between"}
+  ".mini-ondes": {display: "inline-flex" align_items: "center" gap: "1cqw" height: "6cqw" "& i": {width: "1.4cqw" height: "100%" background: "var(--vif)" animation: "barre .6s steps(4) infinite alternate" animation_delay: "calc(var(--i) * -.17s)"}}
+
+  # Fonds d'écran
+  ".fond": {position: "absolute" inset: 0 display: "none"}
+  ".tel:has(~ .ios-choix #fond-0:checked) .fond-raster, .tel:has(~ .ios-choix #fond-1:checked) .fond-etoiles, .tel:has(~ .ios-choix #fond-2:checked) .fond-paysage, .tel:has(~ .ios-choix #fond-3:checked) .fond-hexa": {display: "block" animation_name: "fond-entre" animation_duration: ".6s" animation_timing_function: "steps(12)"}
+  ".fond-raster": {
+    "&::before": {content: "\"\"" position: "absolute" inset: "-60cqw 0" opacity: ".5" background: "repeating-linear-gradient(transparent 0 14cqw, var(--trait) 14cqw 16cqw, var(--vif) 18cqw 19cqw, var(--trait) 21cqw 23cqw, transparent 23cqw 30cqw)" animation: "raster 5s linear infinite"}
+  }
+  ".fond-etoiles": {
+    "& i": {position: "absolute" inset: "-100% 0 0" background_repeat: "repeat" animation: "etoiles 24s linear infinite"}
+    "& i:nth-child(1)": {background_image: "radial-gradient(circle, var(--vif) 1px, transparent 1.5px), radial-gradient(circle, var(--vif) 1px, transparent 1.5px)" background_size: "50cqw 50cqw" background_position: "10cqw 14cqw, 34cqw 38cqw" opacity: ".5"}
+    "& i:nth-child(2)": {background_image: "linear-gradient(var(--vif) 0 0), linear-gradient(var(--alt) 0 0)" background_size: "50cqw 50cqw" "-webkit-mask": "conic-gradient(#000 0 0) 22cqw 30cqw / 50cqw 50cqw" mask: "radial-gradient(circle at 22cqw 41cqw, #000 1.2cqw, transparent 1.3cqw) 0 0 / 50cqw 50cqw" animation_duration: "13s"}
+    "& i:nth-child(3)": {background: "var(--alt)" mask: "radial-gradient(circle at 40cqw 9cqw, #000 1.8cqw, transparent 1.9cqw) 0 0 / 50cqw 100cqw" animation_duration: "8s"}
+  }
+  ".fond-hexa": {overflow: "hidden" "& pre": {font: "400 5.2cqw/1.7 var(--ecran)" color: "var(--doux)" opacity: ".55" padding_left: "4cqw" animation: "hexa 30s linear infinite"}}
+
+  # Les réglages
+  ".ios-choix": {display: "grid" gap: ".7rem"}
+  ".choix": {
+    "& legend": {font: "400 1rem/1.3 var(--ecran)" color: "var(--vif)" padding: 0 margin_bottom: ".2rem"}
+  }
+  ".choix-valeurs": {
+    display: "grid" grid_auto_flow: "column" grid_auto_columns: "minmax(0, 1fr)" gap: ".4rem"
+    "& label": {position: "relative"}
+    "& input": {position: "absolute" inset: 0 width: "100%" height: "100%" margin: 0 opacity: 0 cursor: "pointer"}
+    "& span": {display: "grid" place_items: "center" min_height: "44px" padding_inline: "1px" border: "var(--bord)" background: "var(--fond2)" font: "400 min(.875rem, 3.8vw)/1 var(--ecran)"}
+    "& input:checked + span": {background: "var(--vif)" color: "var(--sur)"}
+    "& input:focus-visible + span": {outline: "2px solid var(--vif)" outline_offset: "3px"}
+  }
+  ".ios-points": {
+    display: "grid" gap: "1.25rem"
+    "& dt": {font: "400 1.25rem/1.25 var(--ecran)" color: "var(--vif)" margin_bottom: ".25rem"}
+  }
+
+  "@media (min-width: 48rem) and (max-width: 71.99rem)": {
+    ".ios-grille": {
+      grid_template_columns: "auto minmax(0, 1fr)" gap: "2rem 3rem"
+      "& .intro": {grid_column: "1 / -1"}
+      "& .tel": {grid_row: "2 / 4" width: "19rem" align_self: "start"}
+      "& .choix-valeurs span": {font_size: "1rem"}
+    }
+  }
+  "@media (min-width: 72rem)": {
+    ".ios-grille": {
+      grid_template_columns: "minmax(0, 1fr) auto minmax(0, 1fr)" gap: "2rem 3.5rem" align_items: "start"
+      "& .intro": {grid_column: "1 / -1"}
+      "& .tel": {grid_column: 2 grid_row: 2 width: "20rem" padding: ".55rem" border_radius: "3rem"}
+      "& .tel-verre": {border_radius: "2.5rem"}
+      "& .ios-choix": {grid_column: 1 grid_row: 2 align_self: "center" gap: "1.5rem"}
+      "& .choix-valeurs span": {font_size: "1rem"}
+      "& .ios-points": {grid_column: 3 grid_row: 2 align_self: "center"}
+    }
+  }
+
+  # --- Les montres ---
+  ".montres": {display: "grid" grid_template_columns: "repeat(2, minmax(0, 1fr))" gap: "2.5rem 1rem"}
+  ".montre-place": {display: "grid" justify_items: "center" align_content: "start" text_align: "center" gap: ".3rem" "& > p": {font_size: ".9375rem" line_height: 1.45 max_width: "17rem"}}
+  ".montre": {position: "relative" width: "min(100%, 13rem)" padding: "17% 8% 17%" margin_bottom: ".5rem" container_type: "inline-size"}
+  ".bracelet": {position: "absolute" left: "22%" right: "22%" height: "26%" background: "repeating-linear-gradient(0deg, #2c3230 0 5px, #1b201e 5px 8px)" "&.haut": {top: 0 border_radius: "8% 8% 0 0"} "&.bas": {bottom: 0 border_radius: "0 0 8% 8%"}}
+  ".couronne": {position: "absolute" right: "4%" top: "34%" width: "6%" height: "13%" border_radius: "0 3px 3px 0" background: "repeating-linear-gradient(#8b9390 0 2px, #4a504e 2px 4px)" animation: "couronne 1.2s linear infinite"}
+  ".boitier": {position: "relative" aspect_ratio: "5 / 6" padding: "5%" border_radius: "26% / 22%" background: "linear-gradient(135deg, #7d8582, #2a2e2c 45%, #565c59)" box_shadow: "0 .8rem 1.6rem rgb(0 0 0 / .4)"}
+  ".cadran": {position: "relative" width: "100%" height: "100%" overflow: "hidden" border_radius: "22% / 19%" background: "var(--fond)" color: "var(--vif)" display: "grid" place_content: "center" justify_items: "center" gap: "2cqw" font: "400 8.5cqw/1.3 var(--ecran)" text_align: "center"}
+  ".c-heure": {font: "400 27cqw/1 var(--titre)" text_shadow: "var(--halo)"}
+  ".c-moyen": {font_size: "20cqw"}
+  ".c-ligne": {font_size: "9cqw"}
+  ".c-petit": {color: "var(--encre)" font_size: "8.5cqw"}
+
+  ".anneaux": {width: "66cqw" rotate: "-90deg" "& circle": {stroke_width: 8} "& .piste": {stroke: "var(--trait)" opacity: ".6"} "& .part": {stroke: "var(--vif)" stroke_dasharray: "var(--part) 100" animation: "anneau 4.5s calc(var(--i) * .35s) steps(24) infinite both"}}
+  ".c-centre": {position: "absolute" inset: 0 display: "grid" place_items: "center" font_size: "7cqw"}
+
+  ".bits": {
+    display: "flex" gap: "3cqw"
+    "& > div": {display: "grid" gap: "3cqw"}
+    "& i": {width: "6.5cqw" height: "6.5cqw" border: "1px solid var(--trait)"}
+    "& .on": {background: "var(--vif)" border_color: "var(--vif)"}
+    "& .bits-u i": {animation: "bit 2s steps(1) infinite"}
+    "& .bits-u i:nth-child(3)": {animation_duration: "4s"} "& .bits-u i:nth-child(2)": {animation_duration: "8s"} "& .bits-u i:nth-child(1)": {animation_duration: "16s"}
+  }
+
+  ".sonar": {
+    position: "relative" width: "58cqw" aspect_ratio: 1 border_radius: "50%" overflow: "hidden" border: "1px solid var(--vif)" background: "repeating-radial-gradient(circle, transparent 0 9cqw, var(--trait) 9cqw 9.6cqw)"
+    "& .balai": {position: "absolute" inset: 0 background: "conic-gradient(transparent 62%, var(--vif))" opacity: ".75" animation: "tourne 4s linear infinite"}
+    "& b": {position: "absolute" width: "5cqw" height: "5cqw" background: "var(--alt)" animation: "echo 4s linear infinite"}
+    "& .echo1": {left: "66%" top: "24%" animation_delay: "-3.5s"} "& .echo2": {left: "58%" top: "70%" animation_delay: "-2.3s"} "& .echo3": {left: "20%" top: "48%" animation_delay: "-1s"}
+  }
+
+  ".analogique": {
+    position: "relative" width: "66cqw" aspect_ratio: 1
+    "& b": {position: "absolute" inset: "0 calc(50% - 1.5cqw)" rotate: "calc(var(--i) * 30deg)" "&::before": {content: "\"\"" display: "block" width: "3cqw" height: "3cqw" background: "var(--doux)"} "&.gros::before": {height: "7cqw" background: "var(--vif)"}}
+    "& i": {position: "absolute" left: "calc(50% - 2cqw)" bottom: "50%" width: "4cqw" background: "var(--vif)" transform_origin: "bottom"}
+    "& .a-heure": {height: "17cqw" rotate: "290deg"}
+    "& .a-minute": {height: "25cqw" rotate: "246deg"}
+    "& .a-seconde": {height: "28cqw" width: "2cqw" left: "calc(50% - 1cqw)" background: "var(--alt)" animation: "tourne 60s steps(60) infinite"}
+  }
+
+  ".graphe": {
+    width: "62cqw" height: "24cqw" overflow: "hidden" border_bottom: "2px solid var(--vif)"
+    "& > div": {display: "flex" width: "200%" height: "100%" align_items: "flex-end" animation: "graphe 12s steps(24) infinite"}
+    "& i": {flex: 1 margin_right: "1px" height: "calc(var(--v) * 100%)" background: "var(--vif)"}
+  }
+
+  "@media (min-width: 52rem)": {".montres": {grid_template_columns: "repeat(3, minmax(0, 1fr))" gap: "3.5rem 2rem"} ".montre": {width: "15rem"}}
+  "@supports (animation-timeline: view())  ": {
+    ".tel": {animation: "tel-entre linear both" animation_timeline: "view()" animation_range: "entry 0% cover 40%"}
+    ".montre": {animation: "montre-entre linear both" animation_timeline: "view()" animation_range: "entry 0% cover 30%"}
+    ".ios-points div": {animation: "balaye linear both" animation_timeline: "view()" animation_range: "entry 10% cover 25%"}
+  }
+
+  "@keyframes tel-balai": {from: {background_position: "0 100%"} to: {background_position: "0 0"}}
+  "@keyframes ecran-crt": {"0%": {clip_path: "inset(49.6% 0 49.6% 0)" filter: "brightness(5)"} "40%": {clip_path: "inset(49.2% 0 49.2% 0)" filter: "brightness(3)"} "100%": {clip_path: "inset(0 0 0 0)" filter: "brightness(1)"}}
+  "@keyframes notif": {from: {clip_path: "inset(0 100% 0 0)"} to: {clip_path: "inset(0 0 0 0)"}}
+  "@keyframes souffle": {"50%": {opacity: ".55"}}
+  "@keyframes barre": {from: {scale: "1 .2"} to: {scale: "1 1"}}
+  "@keyframes app": {from: {scale: 0} to: {scale: 1}}
+  "@keyframes fond-entre": {from: {clip_path: "inset(0 0 100% 0)"} to: {clip_path: "inset(0 0 0 0)"}}
+  "@keyframes raster": {to: {translate: "0 30cqw"}}
+  "@keyframes etoiles": {to: {translate: "0 50%"}}
+  "@keyframes hexa": {to: {translate: "0 -50%"}}
+  "@keyframes tel-entre": {from: {translate: "0 5rem" rotate: "-5deg"} to: {translate: "0 0" rotate: "0deg"}}
+  "@keyframes montre-entre": {from: {translate: "0 3rem" scale: ".82"} to: {translate: "0 0" scale: 1}}
+  "@keyframes couronne": {to: {background_position: "0 4px"}}
+  "@keyframes anneau": {"0%": {stroke_dasharray: "0 100"} "35%, 90%": {stroke_dasharray: "var(--part) 100"} "100%": {stroke_dasharray: "0 100"}}
+  "@keyframes bit": {"0%": {background: "transparent"} "50%": {background: "var(--vif)"}}
+  "@keyframes echo": {"0%": {opacity: 1} "70%, 100%": {opacity: 0}}
+  "@keyframes graphe": {to: {translate: "-50% 0"}}
+}

@@ -1,0 +1,60 @@
+# Les dix widgets : deux colonnes sur un téléphone, quatre au-delà.
+
+regles = {
+  ".widgets-grille": {display: "grid" grid_template_columns: "repeat(2, minmax(0, 1fr))" gap: ".75rem"}
+  ".w": {
+    display: "flex" flex_direction: "column" background: "var(--fond2)" border: "var(--bord)" box_shadow: "var(--relief)" clip_path: "var(--coin)" font_family: "var(--ecran)" min_height: "10.5rem"
+    "& small": {font_size: ".9375rem" line_height: 1.35 color: "var(--doux)"}
+  }
+  ".w-nom": {font_size: "1rem" padding: ".35rem .75rem" background: "var(--barre)" color: "var(--barre-encre)" text_shadow: "none" border_bottom: "1px solid var(--trait)" text_wrap: "nowrap"}
+  ".w-corps": {flex: 1 display: "flex" flex_direction: "column" justify_content: "space-between" gap: ".6rem" padding: ".75rem"}
+  ".w-horloge, .w-calendrier, .w-focus, .w-git, .w-terminal, .w-notifs": {grid_column: "1 / -1"}
+  ".w-heure": {font: "400 clamp(4.5rem, 27vw, 7rem)/.95 var(--titre)" color: "var(--vif)" text_shadow: "var(--halo)" text_align: "center"}
+  ".deux-points": {animation: "clignote 1s steps(1) infinite"}
+  ".secondes": {display: "grid" grid_template_columns: "repeat(30, minmax(0, 1fr))" gap: "2px" "& i": {height: ".7rem" background: "var(--trait)" transition: "background .3s steps(3)"} "& .on": {background: "var(--vif)"}}
+  ".w-nombre": {font: "400 2.5rem/1 var(--titre)" color: "var(--vif)" text_shadow: "var(--halo)" "& small": {font: "400 1rem/1 var(--ecran)"}}
+  ".barres": {display: "flex" align_items: "flex-end" gap: "3px" height: "4rem" "& i": {flex: 1 height: "100%" background: "repeating-linear-gradient(0deg, var(--vif) 0 4px, transparent 4px 6px)" transform_origin: "bottom" clip_path: "inset(calc(100% - var(--v) * 100%) 0 0 0)" transition: "clip-path .5s steps(6)"}}
+  ".cases": {display: "grid" grid_template_columns: "repeat(8, minmax(0, 1fr))" gap: "3px" "& i": {aspect_ratio: 1 border: "1px solid var(--trait)" transition: "background .4s steps(4)"} "& .on": {background: "var(--vif)"}}
+  ".pile-px": {position: "relative" color: "var(--vif)" max_width: "8rem" "& svg": {width: "100%"}}
+  ".pile-cellules": {position: "absolute" inset: "28.5% 19% 28.5% 12.5%" display: "grid" grid_template_columns: "repeat(6, minmax(0, 1fr))" gap: "6%" "& .on": {background: "var(--vif)" animation: "souffle 2.4s calc(var(--i) * .2s) steps(4) infinite"}}
+  ".ciel": {position: "relative" height: "4.2rem" color: "var(--vif)" overflow: "hidden" "& svg": {position: "absolute"} "& .ciel-soleil": {width: "4rem" left: "8%" animation: "bascule 3s steps(1) infinite"} "& .ciel-nuage": {width: "4.4rem" bottom: 0 left: "38%" color: "var(--encre)" animation: "nuage 9s steps(18) infinite alternate"}}
+  ".w-mois": {font_size: "1.25rem" color: "var(--vif)"}
+  ".mois": {
+    display: "grid" grid_template_columns: "repeat(7, minmax(0, 1fr))" text_align: "center" gap: "2px" font_size: "1.0625rem" line_height: "1.75rem"
+    "& .jour-nom": {color: "var(--doux)"}
+    "& .ce-jour": {background: "var(--vif)" color: "var(--sur)" animation: "inverse 2s steps(1) infinite"}
+  }
+  ".w-ligne": {"& strong": {font_weight: 400 color: "var(--vif)"}}
+  ".commits": {
+    display: "grid" grid_template_rows: "repeat(7, auto)" grid_auto_flow: "column" grid_auto_columns: "minmax(0, 1fr)" gap: "3px"
+    "& i": {aspect_ratio: 1 background: "var(--trait)" opacity: ".35" transition: "background .4s, opacity .4s"}
+    "& .c1": {opacity: ".8"} "& .c2": {background: "var(--vif)" opacity: ".45"} "& .c3": {background: "var(--vif)" opacity: ".72"} "& .c4": {background: "var(--vif)" opacity: 1}
+  }
+  ".w-focus .w-nombre": {font_size: "4rem"}
+  ".jauge": {height: "1rem" border: "1px solid var(--vif)" "& i": {display: "block" height: "100%" background: "repeating-linear-gradient(90deg, var(--vif) 0 8px, transparent 8px 10px)" clip_path: "inset(0 calc(100% - var(--v) * 100%) 0 0)" transition: "clip-path 1s linear"}}
+  ".w-actions": {display: "flex" gap: ".5rem" "& button": {min_height: "44px" min_width: "44px" padding_inline: "1rem" border: "var(--bord)" background: "var(--vif)" color: "var(--sur)" "&:active": {translate: "0 2px"}} "& button + button": {background: "var(--fond)" color: "var(--vif)"}}
+  ".w-journal": {
+    font_size: "1rem" line_height: 1.6
+    "& li": {white_space: "nowrap" overflow: "hidden" text_overflow: "ellipsis"}
+    "& li:last-child": {color: "var(--vif)" animation: "ligne .5s steps(18)"}
+  }
+  ".w-quand": {color: "var(--doux)"}
+  ".w-notifs ul": {display: "grid" gap: ".6rem" "& li": {display: "grid" gap: ".1rem" padding_left: ".9rem" position: "relative" "&::before": {content: "\">\"" position: "absolute" left: 0 color: "var(--vif)" animation: "clignote 2s steps(1) infinite"}} "& strong": {font_weight: 400 color: "var(--vif)"}}
+
+  "@media (min-width: 56rem)": {
+    ".widgets-grille": {grid_template_columns: "repeat(4, minmax(0, 1fr))" gap: "1rem"}
+    ".w-horloge, .w-focus, .w-git, .w-terminal": {grid_column: "span 2"}
+    ".w-calendrier": {grid_column: "span 2" grid_row: "span 2" "& .mois": {flex: 1 align_items: "center"} "& .ce-jour": {line_height: "2.5rem"}}
+    ".commits i": {aspect_ratio: "5 / 3"}
+    ".w-heure": {font_size: "7rem"}
+    ".w-notifs ul": {grid_template_columns: "repeat(3, minmax(0, 1fr))"}
+  }
+  "@supports (animation-timeline: view())   ": {
+    ".w": {animation: "w-entre linear both" animation_timeline: "view()" animation_range: "entry 0% cover 18%"}
+  }
+
+  "@keyframes w-entre": {from: {scale: ".9" opacity: 0} to: {scale: 1 opacity: 1}}
+  "@keyframes bascule": {"50%": {rotate: "45deg"}}
+  "@keyframes nuage": {to: {translate: "35% 0"}}
+  "@keyframes inverse": {"50%": {background: "var(--alt)"}}
+}

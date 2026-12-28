@@ -1,0 +1,127 @@
+# La galerie des dix effets, l'installation et la suite.
+
+regles = {
+  ".effets-grille": {display: "grid" grid_template_columns: "repeat(2, minmax(0, 1fr))" gap: ".75rem"}
+  ".effet": {
+    display: "grid" grid_template_rows: "1fr auto"
+    "& h3": {padding: ".55rem .75rem" font_size: "1.0625rem" text_shadow: "none" background: "var(--barre)" color: "var(--barre-encre)" border_top: "1px solid var(--trait)"}
+  }
+  ".effet-scene": {position: "relative" height: "9rem" overflow: "hidden" display: "grid" place_content: "center" background: "var(--fond)" color: "var(--vif)" font: "400 1rem/1.5 var(--ecran)"}
+  ".effet-0 .effet-scene": {font_size: ".875rem"}
+  ".effet-1 li, .effet-2 li": {animation: "ligne-boucle 5s steps(12) infinite both" animation_delay: "calc(var(--i) * .45s)"}
+  ".ok": {color: "var(--alt)"}
+  ".e-crt": {width: "7rem" height: "5rem" display: "grid" place_items: "center" background: "var(--vif)" color: "var(--sur)" font: "400 2.5rem/1 var(--titre)" animation: "crt 4s steps(20) infinite"}
+  ".e-balayage": {
+    font: "400 3.25rem/1 var(--titre)" position: "relative"
+    "& span": {animation: "scan 3s steps(16) infinite alternate"}
+    "& i": {position: "absolute" inset: "-3rem -4rem auto" height: "3px" background: "var(--vif)" box_shadow: "0 0 12px 3px var(--vif)" animation: "raie 3s linear infinite"}
+  }
+  ".e-glitch": {
+    display: "grid" font: "400 2.6rem/1 var(--titre)"
+    "& span": {grid_area: "1 / 1"}
+    "& span:nth-child(2)": {color: "var(--alt)" animation: "glitch1 2.6s steps(1) infinite"}
+    "& span:nth-child(3)": {color: "var(--encre)" animation: "glitch2 2.6s steps(1) infinite"}
+  }
+  ".effet-6 .effet-scene": {display: "block"}
+  ".e-transition": {display: "grid" height: "100%" grid_template_columns: "repeat(6, minmax(0, 1fr))" "& i": {background: "var(--vif)" animation: "carreau 3.6s calc(var(--i) * .08s) steps(6) infinite both"}}
+  ".effet-7 .effet-scene": {display: "block"}
+  ".e-parallaxe": {
+    position: "relative" height: "100%"
+    "& i": {position: "absolute" left: 0 width: "200%" bottom: 0 background: "repeating-linear-gradient(90deg, var(--vif) 0 24px, transparent 24px 48px)"}
+    "& i:nth-child(1)": {height: "70%" opacity: ".2" animation: "paralaxe 9s linear infinite"}
+    "& i:nth-child(2)": {height: "46%" opacity: ".45" background_size: "96px 100%" background: "repeating-linear-gradient(90deg, var(--vif) 0 32px, transparent 32px 96px)" animation: "paralaxe 5s linear infinite"}
+    "& i:nth-child(3)": {height: "18%" background: "repeating-linear-gradient(90deg, var(--vif) 0 64px, transparent 64px 96px)" animation: "paralaxe 2.4s linear infinite"}
+  }
+  ".effet-8 .effet-scene": {place_content: "start center"}
+  ".e-defile pre": {font: "inherit" animation: "defile 6s steps(48) infinite"}
+  ".e-touche": {
+    position: "relative" display: "grid" place_items: "center" width: "8rem" height: "5rem" cursor: "pointer"
+    "& input": {position: "absolute" inset: 0 width: "100%" height: "100%" margin: 0 opacity: 0 cursor: "pointer"}
+    "& span": {width: "100%" height: "100%" display: "grid" place_items: "center" border: "3px solid var(--vif)" box_shadow: "6px 6px 0 var(--trait)" transition: "translate .12s steps(3), box-shadow .12s steps(3), background .3s steps(5), color .3s steps(5)"}
+    "& input:checked + span": {background: "var(--vif)" color: "var(--sur)" animation: "secousse .4s steps(4)"}
+    "& input:active + span": {translate: "6px 6px" box_shadow: "0 0 0 var(--trait)"}
+    "& input:focus-visible + span": {outline: "2px solid var(--alt)" outline_offset: "4px"}
+  }
+  "@media (min-width: 48rem)": {".effets-grille": {grid_template_columns: "repeat(5, minmax(0, 1fr))" gap: "1rem"} ".effet-scene": {height: "11rem"}}
+  "@supports (animation-timeline: view())    ": {
+    ".effet": {animation: "effet-entre linear both" animation_timeline: "view()" animation_range: "entry 0% cover 16%"}
+    ".etapes li": {animation: "balaye linear both" animation_timeline: "view()" animation_range: "entry 20% cover 18%"}
+  }
+
+  # --- Installer ---
+  ".installer-grille": {display: "grid" gap: "2rem" "& .intro": {margin_bottom: 0}}
+  ".pose": {
+    justify_self: "center" position: "relative" display: "grid" grid_template_columns: "repeat(3, 4.5rem)" gap: "1rem" padding: "1.25rem" border: "var(--bord)" background: "var(--fond2)"
+  }
+  ".pose-vide": {aspect_ratio: 1 border: "1px dashed var(--trait)"}
+  ".pose-icone": {aspect_ratio: 1 display: "grid" place_items: "center" background: "var(--vif)" color: "var(--sur)" animation: "tombe 4s steps(20) infinite both" "& .marque": {width: "3rem"} "& .px2": {fill: "var(--sur)"}}
+  ".etapes": {
+    display: "grid" gap: "1.5rem"
+    "& ol": {counter_reset: "etape" display: "grid" gap: ".6rem" margin_top: ".75rem"}
+    "& li": {counter_increment: "etape" display: "flex" gap: ".8rem" "&::before": {content: "counter(etape)" flex: "none" display: "grid" place_items: "center" width: "1.75rem" height: "1.75rem" background: "var(--vif)" color: "var(--sur)" font: "400 1.0625rem/1 var(--ecran)"}}
+  }
+  "@media (min-width: 56rem)": {".installer-grille": {grid_template_columns: "minmax(0, 1fr) auto" align_items: "center" gap: "2.5rem 4rem"} ".pose": {grid_row: "1 / 3" grid_column: 2} ".etapes": {grid_template_columns: "1fr 1fr"}}
+
+  # --- La suite ---
+  ".suite .large": {display: "grid" gap: "1.25rem" "& p": {max_width: "40rem" font_size: "1.0625rem"}}
+  ".chargement": {display: "grid" grid_template_columns: "repeat(20, minmax(0, 1fr))" gap: "3px" padding: "4px" border: "var(--bord)" max_width: "40rem" "& i": {height: "1.5rem" background: "var(--vif)" animation: "charge 6s calc(var(--i) * .16s) steps(1) infinite both"}}
+
+  # --- Les autres pages ---
+  ".texte": {
+    padding_block: "2.5rem 4rem"
+    "& .large": {display: "grid" gap: "1.75rem"}
+    "& h1": {font_size: "clamp(2.1rem, 11vw, 5.5rem)" line_height: 1}
+    "& h1 .m": {animation: "allume .8s calc(var(--i) * .12s) both"}
+  }
+  ".prose": {
+    max_width: "44rem" display: "grid" gap: "1rem"
+    "& h2": {font_size: "clamp(1.6rem, 7vw, 2.4rem)" margin_top: "1.75rem"}
+    "& h2 .anchor": {color: "var(--trait)" text_decoration: "none" margin_left: ".3em"}
+    "& ul": {display: "grid" gap: ".6rem"}
+    "& li": {padding_left: "1.5rem" position: "relative" "&::before": {content: "\">\"" position: "absolute" left: 0 color: "var(--vif)" font_family: "var(--ecran)"}}
+    "& strong": {color: "var(--vif)" font_weight: 600}
+    "& a": {color: "var(--vif)"}
+  }
+  ".guide": {display: "grid" gap: "1rem"}
+  ".sommaire": {
+    "& h2": {font: "400 1.25rem/1.3 var(--ecran)" margin_bottom: ".5rem"}
+    "& a": {display: "flex" align_items: "center" min_height: "44px" text_decoration: "none" "&::before": {content: "\"→\"" margin_right: ".6rem" color: "var(--vif)" transition: "translate .2s steps(3)"} "&:hover::before": {translate: ".25rem 0"}}
+  }
+  "@media (min-width: 60rem) ": {".guide": {grid_template_columns: "17rem minmax(0, 1fr)" gap: "4rem"} ".sommaire": {position: "sticky" top: "2rem" align_self: "start"}}
+  ".compat": {
+    "& > div": {display: "grid" grid_template_columns: "minmax(0, 1fr) auto" gap: ".2rem 1rem" padding_block: "1rem" border_top: "1px solid var(--trait)"}
+    "& dt": {font: "400 1.1875rem/1.35 var(--ecran)" color: "var(--vif)"}
+    "& dd": {grid_column: "1 / -1" max_width: "44rem"}
+    "& .compat-etat": {grid_column: 2 grid_row: 1 align_self: "start" padding: ".2rem .6rem" font: "400 1rem/1.3 var(--ecran)" border: "1px solid var(--vif)" color: "var(--vif)"}
+    "& .compat-oui .compat-etat": {background: "var(--vif)" color: "var(--sur)"}
+    "& .compat-non .compat-etat": {border_style: "dashed" color: "var(--doux)" border_color: "var(--doux)"}
+  }
+  ".questions": {display: "grid" gap: ".6rem" max_width: "52rem" "& summary span": {padding_left: "1.4ch" text_indent: "-1.4ch"} "& p": {padding: "0 .9rem 1rem"}}
+  ".journal": {
+    display: "grid" gap: "2.5rem" border_left: "3px solid var(--trait)" padding_left: "1.5rem" max_width: "46rem"
+    "& > li": {position: "relative" "&::before": {content: "\"\"" position: "absolute" left: "calc(-1.5rem - 9px)" top: ".7rem" width: "15px" height: "15px" background: "var(--vif)"}}
+    "& > .a-venir::before": {background: "var(--fond)" border: "3px solid var(--vif)" animation: "souffle 1.6s steps(4) infinite"}
+    "& h2": {font_size: "clamp(1.75rem, 8vw, 2.75rem)"}
+    "& .quand": {color: "var(--doux)"}
+    "& ul": {margin_top: ".75rem" display: "grid" gap: ".45rem" "& li": {padding_left: "1.4rem" position: "relative" "&::before": {content: "\"+\"" position: "absolute" left: 0 color: "var(--vif)"}}}
+  }
+  ".perdue": {
+    "& .fenetre": {display: "grid" gap: ".8rem" justify_items: "start" padding: "1.25rem"}
+    "& h1, & h2": {font_size: "clamp(1.75rem, 8vw, 2.75rem)"}
+  }
+  ".grand-code": {font: "400 clamp(6rem, 40vw, 16rem)/.9 var(--titre)" color: "var(--vif)" text_shadow: "var(--halo)" animation: "scan 2s steps(10) infinite alternate" white_space: "nowrap" overflow: "hidden"}
+
+  "@keyframes ligne-boucle": {"0%": {clip_path: "inset(0 100% 0 0)"} "10%, 85%": {clip_path: "inset(0 0 0 0)" opacity: 1} "90%, 100%": {clip_path: "inset(0 0 0 0)" opacity: 0}}
+  "@keyframes crt": {"0%, 5%": {scale: "0 .02"} "15%": {scale: "1 .02"} "28%, 75%": {scale: "1 1"} "86%": {scale: "1 .02"} "95%, 100%": {scale: "0 .02"}}
+  "@keyframes scan": {from: {font_variation_settings: "\"SCAN\" -53, \"BLED\" 0"} to: {font_variation_settings: "\"SCAN\" 9, \"BLED\" 100"}}
+  "@keyframes raie": {from: {translate: "0 0"} to: {translate: "0 9.5rem"}}
+  "@keyframes glitch1": {"0%, 100%": {clip_path: "inset(0 0 70% 0)" translate: "0 0"} "20%": {clip_path: "inset(12% 0 62% 0)" translate: "-9px 0"} "26%": {clip_path: "inset(60% 0 20% 0)" translate: "7px 0"} "32%": {clip_path: "inset(30% 0 48% 0)" translate: "-4px 0"} "38%": {clip_path: "inset(0 0 100% 0)" translate: "0 0"}}
+  "@keyframes glitch2": {"0%, 100%": {clip_path: "inset(100% 0 0 0)" translate: "0 0"} "22%": {clip_path: "inset(70% 0 8% 0)" translate: "10px 0"} "28%": {clip_path: "inset(20% 0 66% 0)" translate: "-8px 0"} "36%": {clip_path: "inset(100% 0 0 0)" translate: "0 0"} "70%": {clip_path: "inset(44% 0 40% 0)" translate: "12px 0"} "73%": {clip_path: "inset(100% 0 0 0)" translate: "0 0"}}
+  "@keyframes carreau": {"0%, 10%": {scale: 0} "35%, 60%": {scale: 1} "85%, 100%": {scale: 0}}
+  "@keyframes paralaxe": {to: {translate: "-96px 0"}}
+  "@keyframes defile": {to: {translate: "0 -50%"}}
+  "@keyframes secousse": {"25%": {translate: "-5px 0"} "50%": {translate: "5px 0"} "75%": {translate: "-3px 0"}}
+  "@keyframes effet-entre": {from: {opacity: 0 translate: "0 2.5rem"} to: {opacity: 1 translate: "0 0"}}
+  "@keyframes tombe": {"0%": {translate: "0 -9rem" opacity: 0} "10%": {opacity: 1} "30%": {translate: "0 0"} "36%": {translate: "0 -.8rem"} "42%, 92%": {translate: "0 0" opacity: 1} "100%": {opacity: 0}}
+  "@keyframes charge": {"0%": {opacity: ".12"} "8%, 90%": {opacity: 1} "95%, 100%": {opacity: ".12"}}
+}

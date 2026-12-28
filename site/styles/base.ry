@@ -1,0 +1,176 @@
+# Les fondations : polices, textes, boutons, écran, en-tête et barre du bas.
+
+fn _police(nom fichier graisse) = {
+  font_family: "\"{nom}\""
+  src: "url(static/fonts/{fichier}.woff2) format(\"woff2\")"
+  font_weight: graisse
+  font_display: "swap"
+}
+
+regles = {
+  "@font-face": _police("Workbench" "workbench" 400)
+  "@font-face ": _police("Departure Mono" "departure-mono" 400)
+  "@font-face  ": _police("Plex Mono" "plex-mono" 400)
+  "@font-face   ": _police("Plex Mono" "plex-mono-600" 600)
+
+  "@property --compte": {syntax: "\"<integer>\"" inherits: "false" initial_value: 65536}
+
+  ":root ": {
+    "--titre": "Workbench, \"Departure Mono\", ui-monospace, monospace"
+    "--ecran": "\"Departure Mono\", ui-monospace, Menlo, monospace"
+    "--texte": "\"Plex Mono\", ui-monospace, Menlo, monospace"
+    "--marge": "clamp(1rem, 5vw, 4rem)"
+    "--sortie": "cubic-bezier(.16, 1, .3, 1)"
+  }
+
+  "*, *::before, *::after": {box_sizing: "border-box" min_width: 0}
+  "html ": {
+    overflow_x: "clip"
+    scroll_behavior: "smooth"
+    scroll_padding_top: "1rem"
+    "-webkit-text-size-adjust": "100%"
+    text_size_adjust: "100%"
+    background: "var(--fond)"
+  }
+  body: {
+    margin: 0
+    max_width: "100%"
+    overflow_x: "clip"
+    background: "var(--fond)"
+    color: "var(--encre)"
+    font: "400 1rem/1.6 var(--texte)"
+    "-webkit-tap-highlight-color": "transparent"
+    padding_bottom: "calc(3.5rem + env(safe-area-inset-bottom))"
+    timeline_scope: "--t-boot, --t-ios, --t-watch, --t-widgets, --t-shell"
+  }
+
+  # La vitre : des lignes de balayage fixes, et une bande claire qui descend.
+  "body::before, body::after": {content: "\"\"" position: "fixed" inset: 0 pointer_events: "none" z_index: 60}
+  "body::after": {background: "repeating-linear-gradient(transparent 0 2px, #000 2px 3px)" opacity: "var(--lignes)"}
+  "body::before": {inset: "0 0 auto" height: "30vh" background: "linear-gradient(transparent, var(--vif))" opacity: "calc(var(--lignes) * .14)" animation: "bande 9s linear infinite"}
+
+  "h1, h2, h3": {margin: 0 font_weight: 400 font_family: "var(--titre)" line_height: 1.05 text_shadow: "var(--halo)" color: "var(--vif)" overflow_wrap: "break-word" text_wrap: "balance"}
+  h2: {font_size: "clamp(2.1rem, 10vw, 4.5rem)"}
+  h3: {font_family: "var(--ecran)" font_size: "1.25rem" line_height: 1.25}
+  "p, ul, ol, dl, dd, pre, fieldset, figure": {margin: 0 padding: 0}
+  fieldset: {border: 0}
+  "ul, ol": {list_style: "none"}
+  a: {color: "inherit" text_underline_offset: ".25em"}
+  "button, input": {font: "inherit" color: "inherit" border_radius: 0}
+  button: {cursor: "pointer" touch_action: "manipulation"}
+  svg: {display: "block" max_width: "100%"}
+  ".px": {width: "100%" height: "auto"}
+  ".px2": {fill: "var(--alt)"}
+  code: {font_family: "var(--texte)" color: "var(--alt)" overflow_wrap: "anywhere"}
+  ":focus-visible": {outline: "2px solid var(--vif)" outline_offset: "3px"}
+  "::selection": {background: "var(--vif)" color: "var(--sur)"}
+  "facile-island": {display: "contents"}
+
+  ".large": {width: "100%" max_width: "78rem" margin_inline: "auto" padding_inline: "max(var(--marge), env(safe-area-inset-left)) max(var(--marge), env(safe-area-inset-right))"}
+  "main > section": {position: "relative" padding_block: "clamp(3.5rem, 12vw, 8rem)"}
+  ".intro": {
+    display: "grid" gap: "1rem" max_width: "48rem" margin_bottom: "clamp(1.75rem, 5vw, 3.5rem)"
+    "& p": {font_size: "1.0625rem" max_width: "38rem"}
+  }
+  ".m": {display: "inline-block"}
+  ".cache": {position: "absolute" width: "1px" height: "1px" overflow: "hidden" clip_path: "inset(50%)" white_space: "nowrap"}
+  ".saut": {
+    position: "fixed" z_index: 70 top: ".5rem" left: ".5rem" padding: ".75rem 1rem" background: "var(--vif)" color: "var(--sur)" translate: "0 -6rem"
+    "&:focus": {translate: "0 0"}
+  }
+
+  ".fenetre": {background: "var(--fond2)" border: "var(--bord)" box_shadow: "var(--relief)" clip_path: "var(--coin)"}
+
+  ".curseur": {
+    display: "inline-block" width: ".6em" height: "1.1em" vertical_align: "text-bottom" background: "currentColor" animation: "clignote 1.06s steps(1) infinite"
+  }
+
+  ".actions": {display: "flex" flex_wrap: "wrap" gap: ".75rem"}
+  ".bouton": {
+    display: "inline-flex" align_items: "center" min_height: "48px" padding: ".6rem 1.1rem" border: "var(--bord)" background: "var(--fond2)" color: "var(--vif)"
+    font: "400 1.0625rem/1.2 var(--ecran)" text_decoration: "none" position: "relative" overflow: "hidden" isolation: "isolate" transition: "color .2s steps(3)"
+    "&::before": {content: "\"\"" position: "absolute" inset: 0 z_index: -1 background: "var(--vif)" scale: "0 1" transform_origin: "left" transition: "scale .3s steps(8)"}
+    "&:active": {translate: "0 2px"}
+  }
+  ".bouton.plein": {background: "var(--vif)" color: "var(--sur)" "&::before": {background: "var(--alt)"}}
+  "@media (hover: hover)": {".bouton:hover": {color: "var(--sur)" "&::before": {scale: "1 1"}}}
+
+  # --- L'en-tête ---
+  ".entete": {
+    position: "relative" z_index: 10 display: "grid" grid_template_columns: "minmax(0, 1fr) auto" align_items: "center" gap: ".5rem 1rem"
+    max_width: "78rem" margin_inline: "auto" padding: "calc(.5rem + env(safe-area-inset-top)) max(var(--marge), env(safe-area-inset-right)) 0 max(var(--marge), env(safe-area-inset-left))"
+  }
+  ".logo": {display: "inline-flex" align_items: "center" gap: ".6rem" min_height: "44px" color: "var(--vif)" text_decoration: "none" font: "400 min(1.35rem, 5.3vw)/1 var(--titre)" white_space: "nowrap"}
+  ".marque": {width: "1.9rem" flex: "none"}
+  ".langues": {
+    display: "flex"
+    "& a": {display: "grid" place_items: "center" min_width: "44px" min_height: "44px" font: "400 1rem/1 var(--ecran)" text_decoration: "none" color: "var(--doux)"}
+    "& a[aria-current]": {color: "var(--vif)" text_decoration: "underline"}
+  }
+  ".phosphore": {grid_column: "1 / -1" display: "grid" grid_template_columns: "repeat(4, minmax(0, 1fr))" border: "var(--bord)" background: "var(--fond2)"}
+  ".phos": {
+    position: "relative" display: "flex" align_items: "center" justify_content: "center" gap: ".4rem" min_height: "44px" cursor: "pointer" font: "400 .9375rem/1 var(--ecran)" color: "var(--doux)"
+    "& input": {position: "absolute" inset: 0 width: "100%" height: "100%" margin: 0 opacity: 0 cursor: "pointer"}
+    "&:has(:checked)": {color: "var(--encre)"}
+    "&:has(:focus-visible)": {outline: "2px solid var(--vif)" outline_offset: "2px"}
+    "&:has(:checked) .phos-tube": {animation: "tube 2.4s steps(6) infinite" box_shadow: "0 0 0 2px var(--fond2), 0 0 0 4px var(--encre)"}
+  }
+  ".phos-tube": {width: ".8rem" height: ".8rem" flex: "none" transition: "box-shadow .2s"}
+  ".phos-vert .phos-tube": {background: "#3dff7c"}
+  ".phos-ambre .phos-tube": {background: "#ffb000"}
+  ".phos-unix .phos-tube": {background: "#7a1f4e"}
+  ".phos-pixel .phos-tube": {background: "conic-gradient(#ffd23f 25%, #ff7aa2 0 50%, #3ce0ff 0 75%, #5a4da6 0)"}
+
+  # --- La barre du bas ---
+  ".tmux": {
+    position: "fixed" z_index: 50 inset: "auto 0 0" display: "grid" grid_template_columns: "repeat(5, minmax(0, 1fr))" padding: "0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)"
+    background: "var(--vif)" color: "var(--sur)" font: "400 .875rem/1 var(--ecran)"
+    "& a": {display: "flex" align_items: "center" justify_content: "center" min_height: "48px" text_decoration: "none" white_space: "nowrap" "&:focus-visible": {outline_color: "var(--sur)" outline_offset: "-4px"}}
+    "& small": {font_size: "inherit"}
+  }
+  ".tmux-session": {display: "none"}
+
+  "@media (min-width: 56rem)": {
+    ".entete": {grid_template_columns: "minmax(0, 1fr) minmax(0, 27rem) auto"}
+    ".phosphore": {grid_column: 2 grid_row: 1}
+    ".langues": {grid_column: 3}
+    ".tmux": {display: "flex" font_size: "1rem" "& a": {min_height: "44px" padding_inline: "1rem"}}
+    ".tmux-session": {display: "grid" place_items: "center" padding_inline: "1.25rem" background: "var(--sur)" color: "var(--vif)"}
+  }
+
+  "@media (max-width: 26rem)": {".tmux small": {display: "none"}}
+
+  # La fenêtre active de la barre suit la partie à l'écran.
+  "@supports (animation-timeline: view())": {
+    "#boot": {view_timeline: "--t-boot"}
+    "#ios": {view_timeline: "--t-ios"}
+    "#watch": {view_timeline: "--t-watch"}
+    "#widgets": {view_timeline: "--t-widgets"}
+    "#shell": {view_timeline: "--t-shell"}
+    ".tmux a": {animation: "fenetre-active linear both" animation_range: "cover 0% cover 100%"}
+    ".tmux .fen-boot": {animation_timeline: "--t-boot"}
+    ".tmux .fen-ios": {animation_timeline: "--t-ios"}
+    ".tmux .fen-watch": {animation_timeline: "--t-watch"}
+    ".tmux .fen-widgets": {animation_timeline: "--t-widgets"}
+    ".tmux .fen-shell": {animation_timeline: "--t-shell"}
+    # Les titres s'allument ligne par ligne quand ils entrent à l'écran.
+    "main h2 .m": {animation: "phosphore linear both" animation_timeline: "view()" animation_range: "entry calc(20% + var(--i) * 12%) cover calc(22% + var(--i) * 3%)"}
+    ".intro p": {animation: "balaye linear both" animation_timeline: "view()" animation_range: "entry 20% cover 26%"}
+  }
+
+  "@keyframes fenetre-active": {"0%, 25%": {background: "transparent" color: "var(--sur)"} "35%, 65%": {background: "var(--sur)" color: "var(--vif)"} "75%, 100%": {background: "transparent" color: "var(--sur)"}}
+  "@keyframes phosphore": {from: {font_variation_settings: "\"SCAN\" -53, \"BLED\" 0" opacity: 0 translate: "0 .3em"} "55%": {font_variation_settings: "\"SCAN\" -40, \"BLED\" 100" opacity: 1} to: {font_variation_settings: "\"SCAN\" 0, \"BLED\" 0" opacity: 1 translate: "0 0"}}
+  "@keyframes balaye": {from: {clip_path: "inset(0 0 100% 0)"} to: {clip_path: "inset(0 0 -10% 0)"}}
+  "@keyframes clignote": {"50%": {opacity: 0}}
+  "@keyframes bande": {from: {translate: "0 -100%"} to: {translate: "0 430%"}}
+  "@keyframes tube": {"50%": {opacity: ".45"}}
+}
+
+mouvement = {
+  "@media (prefers-reduced-motion: reduce)": {
+    "html  ": {scroll_behavior: "auto" transition: "none"}
+    "*, *::before, *::after": {animation: "none !important" transition: "none !important"}
+    "body::before": {display: "none"}
+    "::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*)": {animation: "none !important"}
+  }
+}

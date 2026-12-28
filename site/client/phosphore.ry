@@ -1,0 +1,25 @@
+# Le choix de l'écran : quatre boutons radio. Le CSS lit celui qui est coché
+# (`html:has(#phos-ambre:checked)`), l'îlot ne fait que s'en souvenir.
+
+type Message = Garde(valeur) | Choix(nom)
+
+ecrans = ["vert" "ambre" "unix" "pixel"]
+
+fn init(props) = with_effects({t: props.t choisi: "vert"} [watch("phosphore" Garde)])
+
+fn update(etat message) = match message
+  Garde(Some(nom)) -> if contains(ecrans nom) then {..etat choisi: nom} else etat
+  Garde(None) -> etat
+  Choix(nom) -> with_effects({..etat choisi: nom} [save("phosphore" nom)])
+end
+
+fn view(etat) = fieldset({class: "phosphore"} [
+  legend({class: "cache"} etat.t.titre)
+  ..(zip(ecrans etat.t.noms).map(fn([nom texte]) = label({class: "phos phos-{nom}"} [
+    h("input" {type: "radio" name: "phosphore" id: "phos-{nom}" value: nom checked: etat.choisi == nom on_change: Choix})
+    span({class: "phos-tube" "aria-hidden": "true"})
+    span({class: "phos-nom"} texte)
+  ])))
+])
+
+component = {name: "phosphore" init update view}

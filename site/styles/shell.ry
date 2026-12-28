@@ -1,0 +1,54 @@
+# Le terminal et les familles de commandes.
+
+regles = {
+  ".fenetre-barre": {
+    display: "flex" align_items: "center" gap: ".75rem" padding: ".5rem .75rem" background: "var(--barre)" color: "var(--barre-encre)" border_bottom: "1px solid var(--trait)" font: "400 1rem/1 var(--ecran)"
+    "& i": {width: ".9rem" height: ".9rem" border: "2px solid currentColor"}
+    "& span": {flex: 1 text_align: "center" white_space: "nowrap" overflow: "hidden" text_overflow: "ellipsis"}
+  }
+  ".shell-ilot": {display: "grid"}
+  # La colonne inversée garde la dernière ligne en vue, sans script.
+  ".shell-ecran": {
+    height: "clamp(18rem, 48svh, 28rem)" overflow_y: "auto" overflow_x: "hidden" overscroll_behavior: "contain" display: "flex" flex_direction: "column-reverse" padding: ".9rem" background: "var(--fond)" font: "400 .9375rem/1.55 var(--texte)"
+  }
+  ".shell-lignes": {margin_bottom: "auto"}
+  ".ligne": {
+    white_space: "pre-wrap" overflow_wrap: "anywhere" animation: "ligne .22s steps(12) both"
+    "&.vif": {color: "var(--vif)" text_shadow: "var(--halo)"}
+    "&.invite": {color: "var(--alt)"}
+    "&.faute": {color: "var(--alt)" "&::before": {content: "\"! \""}}
+    "&.lent1": {animation_delay: ".5s"} "&.lent2": {animation_delay: "1s"} "&.lent3": {animation_delay: "1.5s"}
+  }
+  ".shell-saisie": {
+    display: "flex" align_items: "center" gap: ".6rem" padding: ".4rem .4rem .4rem .9rem" border_top: "1px solid var(--trait)" font: "400 1rem/1 var(--texte)"
+    "& input": {flex: 1 width: "100%" min_height: "44px" border: 0 background: "transparent" caret_color: "var(--vif)" caret_shape: "block" font_size: "1rem" outline: "none"}
+    "&:focus-within": {box_shadow: "inset 0 0 0 2px var(--vif)"}
+    "& button": {min_height: "44px" padding_inline: ".9rem" border: 0 background: "var(--vif)" color: "var(--sur)" font: "400 1rem/1 var(--ecran)"}
+  }
+  ".shell-invite": {color: "var(--vif)" white_space: "nowrap"}
+  ".shell-rapides": {
+    display: "flex" flex_wrap: "wrap" gap: ".5rem" padding: ".75rem" border_top: "1px solid var(--trait)"
+    "& button": {min_height: "44px" padding_inline: ".8rem" border: "1px solid var(--trait)" background: "var(--fond)" color: "var(--vif)" font: "400 1rem/1 var(--ecran)" transition: "background .2s steps(3)" "&:active": {background: "var(--vif)" color: "var(--sur)"}}
+  }
+
+  ".commandes": {margin_top: "clamp(2.5rem, 7vw, 4.5rem)" "& > h3": {font: "400 clamp(1.6rem, 7vw, 2.5rem)/1.1 var(--titre)" margin_bottom: "1.25rem"}}
+  ".familles": {display: "grid" gap: ".6rem" align_items: "start"}
+  "summary": {
+    display: "flex" justify_content: "space-between" align_items: "center" gap: "1rem" min_height: "52px" padding: ".6rem .9rem" cursor: "pointer" list_style: "none" font: "400 1.125rem/1.3 var(--ecran)" color: "var(--vif)"
+    "&::-webkit-details-marker": {display: "none"}
+    "& span::before": {content: "\"+ \""}
+    "& small": {color: "var(--doux)" font_size: "1rem"}
+  }
+  "[open] > summary span::before": {content: "\"- \""}
+  "[open] > summary ~ *": {animation: "deroule .35s steps(10) both"}
+  ".familles dl": {
+    padding: "0 .9rem .9rem"
+    "& div": {padding_block: ".55rem" border_top: "1px solid var(--trait)"}
+    "& dd": {font_size: ".9375rem"}
+  }
+  "@media (min-width: 56rem)": {
+    ".familles": {grid_template_columns: "repeat(2, minmax(0, 1fr))"}
+    ".familles dl div": {display: "grid" grid_template_columns: "minmax(0, 1.1fr) minmax(0, 1fr)" gap: "1rem"}
+  }
+  "@keyframes deroule": {from: {clip_path: "inset(0 0 100% 0)"} to: {clip_path: "inset(0 0 0 0)"}}
+}

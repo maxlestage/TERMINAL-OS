@@ -1,0 +1,112 @@
+# Les dix widgets. L'horloge, le calendrier et le minuteur suivent l'heure de
+# l'appareil ; les autres valeurs sont calculées à partir du nombre de secondes.
+# Avant le premier battement, la page montre le 24 janvier 1984, à 9 h 41.
+
+type Message = Tic | Lancer | Remettre
+
+fn init(props) = with_effects({
+  t: props.t
+  dessins: props.dessins
+  date: {year: 1984 month: 1 day: 24 hour: 9 minute: 41 second: 12}
+  n: 12
+  reste: 1500
+  actif: false
+} [after(50 Tic)])
+
+fn update(etat message) = match message
+  Tic -> do
+    reste = if etat.actif then max(etat.reste - 1 0) else etat.reste
+    with_effects({..etat date: now() n: etat.n + 1 reste: reste actif: etat.actif and reste > 0} [after(1000 Tic)])
+  end
+  Lancer -> {..etat actif: not etat.actif reste: if etat.reste == 0 then 1500 else etat.reste}
+  Remettre -> {..etat actif: false reste: 1500}
+end
+
+fn _deux(n) = pad_left(text(n) 2 "0")
+
+## Une charge vraisemblable, de 4 à 96, pour une seconde et un rang.
+fn charge(n rang) = constrain(round(44 + 26 * sin(n / 4 + rang * 1.7) + 18 * sin(n * 1.3 + rang * 2.9)) 4 96)
+
+fn _widget(classe nom contenu) = section({class: "w w-{classe}"} [h3({class: "w-nom"} nom) div({class: "w-corps"} contenu)])
+
+fn _px([l haut a b] classe) = h("svg" {class: "px {classe}" viewBox: "0 0 {l} {haut}" "shape-rendering": "crispEdges" "aria-hidden": "true"} [
+  h("path" {fill: "currentColor" d: a})
+  h("path" {class: "px2" d: b})
+])
+
+fn _horloge(e) = _widget("horloge" e.t.horloge [
+  p({class: "w-heure"} [_deux(e.date.hour) span({class: "deux-points"} ":") _deux(e.date.minute)])
+  div({class: "secondes" "aria-hidden": "true"} (0..29).map(fn(i) = h("i" {class: if i * 2 <= e.date.second then "on" else "off"})))
+])
+
+fn _cpu(e) = _widget("cpu" e.t.cpu [
+  p({class: "w-nombre"} "{charge(e.n 0)}%")
+  div({class: "barres" "aria-hidden": "true"} (0..7).map(fn(i) = h("i" {style: {"--v": charge(e.n i) / 100}})))
+])
+
+fn _ram(e) = do
+  pris = 19 + e.n % 5
+  _widget("ram" e.t.ram [
+    p({class: "w-nombre"} [text(32 - pris) small(" / 32")])
+    div({class: "cases" "aria-hidden": "true"} (0..31).map(fn(i) = h("i" {class: if i < pris then "on" else "off"})))
+  ])
+end
+
+fn _batterie(e) = _widget("batterie" e.t.batterie [
+  p({class: "w-nombre"} "84%")
+  div({class: "pile-px" "aria-hidden": "true"} [_px(e.dessins.batterie "") div({class: "pile-cellules"} (0..5).map(fn(i) = h("i" {class: if i < 5 then "on" else "off" style: {"--i": i}})))])
+  small(e.t.reste)
+])
+
+fn _meteo(e) = _widget("meteo" e.t.meteo [
+  p({class: "w-nombre"} "18°")
+  div({class: "ciel" "aria-hidden": "true"} [_px(e.dessins.soleil "ciel-soleil") _px(e.dessins.nuage "ciel-nuage")])
+  small(e.t.ciel)
+])
+
+fn _calendrier(e) = do
+  d = e.date
+  vides = day_of_week({year: d.year month: d.month day: 1}) - 1
+  _widget("calendrier" e.t.calendrier [
+    p({class: "w-mois"} "{e.t.mois[d.month - 1]} {d.year}")
+    div({class: "mois"} [
+      ..(e.t.jours.map(fn(j) = span({class: "jour-nom" "aria-hidden": "true"} j)))
+      ..(repeat([span()] vides))
+      ..((1..days_in_month(d.year d.month)).map(fn(j) = span({class: if j == d.day then "ce-jour" else "" "aria-current": if j == d.day then "date" else ()} text(j))))
+    ])
+  ])
+end
+
+fn _git(e) = _widget("git" e.t.git [
+  p({class: "w-ligne"} [strong("main") " ↑2 ↓0"])
+  div({class: "commits" "aria-hidden": "true"} (0..111).map(fn(i) = h("i" {class: "c{(i * 7 + i * i % 11 + (if i == e.n % 112 then 2 else 0)) % 5}"})))
+  small("214 {e.t.commits}")
+])
+
+fn _focus(e) = _widget("focus" e.t.focus [
+  p({class: "w-nombre"} "{_deux(e.reste // 60)}:{_deux(e.reste % 60)}")
+  div({class: "jauge" "aria-hidden": "true"} h("i" {style: {"--v": round(1 - e.reste / 1500 4)}}))
+  small(if e.reste == 0 then e.t.fini else e.t.travail)
+  div({class: "w-actions"} [
+    button({type: "button" on_click: Lancer} if e.actif then e.t.pause else e.t.lancer)
+    button({type: "button" "aria-label": e.t.remise on_click: Remettre} "↺")
+  ])
+])
+
+fn _journal(e) = _widget("terminal" e.t.terminal [
+  ol({class: "w-journal"} (0..4).map(fn(i) = do
+    k = e.n // 2 + i
+    s = (k * 2) % 60
+    li([span({class: "w-quand"} "09:41:{_deux(s)} ") e.t.lignes[k % len(e.t.lignes)]])
+  end))
+])
+
+fn _notifs(e) = _widget("notifs" e.t.notifs [
+  ul(e.t.messages.map(fn([qui quoi]) = li([strong(qui) span(quoi)])))
+])
+
+fn view(etat) = div({class: "widgets-grille"} [
+  _horloge(etat) _cpu(etat) _ram(etat) _calendrier(etat) _batterie(etat) _meteo(etat) _focus(etat) _git(etat) _journal(etat) _notifs(etat)
+])
+
+component = {name: "widgets" init update view}

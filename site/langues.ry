@@ -1,0 +1,24 @@
+# Les trois langues du site et leurs adresses : le français à la racine,
+# l'anglais sous /en, l'espagnol sous /es.
+
+use textes/fr
+use textes/en
+use textes/es
+
+codes = ["fr" "en" "es"]
+
+toutes = [fr.textes en.textes es.textes]
+
+## Les textes d'une langue.
+fn textes("en") = en.textes
+fn textes("es") = es.textes
+fn textes(_) = fr.textes
+
+## L'adresse d'une page dans une langue : `lien("en" "/faq")`.
+fn lien("fr" chemin) = chemin
+fn lien(langue chemin) = "/{langue}{chemin}"
+
+## L'adresse du site publié, sans barre à la fin (la variable SITE_URL).
+site = unwrap_or(env("SITE_URL") "http://localhost:3000")
+
+fn absolu(chemin) = site + chemin

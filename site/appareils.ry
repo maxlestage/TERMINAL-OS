@@ -1,0 +1,117 @@
+# L'iPhone et les six cadrans, dessinés en HTML et en CSS.
+
+use icones
+
+# --- L'iPhone ---
+
+_dessins = [icones.terminal icones.git icones.fichiers icones.ssh icones.moniteur icones.courrier icones.calendrier icones.notes icones.photo icones.musique icones.reglages icones.carte]
+
+## Une ligne de vidage mémoire, toujours la même pour un même rang.
+fn _hexa(n) = do
+  octets = (0..7).map(fn(i) = to_base((n * 73 + i * 151 + n * i * 37) % 256 16) |> pad_left(2 "0"))
+  "{pad_left(to_base(n * 8 16) 4 "0")}  {octets.join(" ")}"
+end
+
+fn _fonds() = div({class: "fonds" "aria-hidden": "true"} [
+  div({class: "fond fond-raster"})
+  div({class: "fond fond-etoiles"} [h("i") h("i") h("i")])
+  div({class: "fond fond-paysage"} icones.paysage)
+  div({class: "fond fond-hexa"} pre((0..59).map(fn(i) = _hexa(i % 30)).join("\n")))
+])
+
+fn _etat() = div({class: "tel-etat"} [span("9:41") span({class: "tel-ile"}) span("▂▄▆ 84%")])
+
+fn _verrou(t) = div({class: "tel-ecran ecran-verrou"} [
+  p({class: "tel-jour"} t.jour)
+  p({class: "tel-heure"} "09:41")
+  ul({class: "tel-notifs"} t.notifs.enumerate.map(fn([i [qui quoi]]) = li({style: {"--i": i}} [strong("{qui}:") " " quoi])))
+  p({class: "tel-invite"} [span("login: ") span({class: "curseur"})])
+  p({class: "tel-glisser"} ["▲ " t.deverrouiller])
+])
+
+fn _app(i dessin nom) = li({style: {"--i": i}} [span({class: "app"} icones.pixel(dessin "")) small(nom)])
+
+fn _accueil(t) = div({class: "tel-ecran ecran-accueil"} [
+  div({class: "tel-widget"} [
+    span("load 0.42")
+    div({class: "mini-barres"} (0..11).map(fn(i) = h("i" {style: {"--i": i}})))
+  ])
+  ul({class: "tel-apps"} zip(_dessins t.apps).enumerate.map(fn([i [dessin nom]]) = _app(i dessin nom)))
+  div({class: "tel-dock"} [icones.telephone icones.message icones.reseau icones.disquette].map(fn(dessin) = span({class: "app"} icones.pixel(dessin ""))))
+])
+
+fn _commandes(t) = div({class: "tel-ecran ecran-commandes"} [
+  ul({class: "tel-cases"} t.controles.map(fn([nom mis]) = li({class: if mis == "1" then "mis" else ""} [span(if mis == "1" then "[x]" else "[ ]") " " nom])))
+  div({class: "tel-jauges"} t.jauges.map(fn([nom n]) = p([span(nom) span({class: "tel-blocs"} (0..9).map(fn(i) = h("i" {class: if i < n then "on" else "off"})))])))
+  ul({class: "tel-boutons"} t.boutons.map(fn(nom) = li(nom)))
+  p({class: "tel-invite"} ["♪ chiptune.mod " span({class: "mini-ondes"} (0..5).map(fn(i) = h("i" {style: {"--i": i}})))])
+])
+
+fn telephone(t) = div({class: "tel" role: "img" "aria-label": "iPhone"} [
+  div({class: "tel-verre"} [_fonds() _etat() _verrou(t) _accueil(t) _commandes(t) div({class: "tel-balai"})])
+])
+
+## Un choix du téléphone : des boutons radio, que le CSS lit sans script.
+fn choix(nom titre valeurs) = fieldset({class: "choix"} [
+  legend(titre)
+  div({class: "choix-valeurs"} valeurs.enumerate.map(fn([i valeur]) = label([
+    h("input" {type: "radio" name: nom id: "{nom}-{i}" checked: i == 0})
+    span(valeur)
+  ])))
+])
+
+# --- Les cadrans ---
+
+fn _login() = [
+  p({class: "c-heure"} "09:41")
+  p({class: "c-ligne"} [span("~ $ ") span({class: "curseur"})])
+  p({class: "c-petit"} "mail 2  git ↑3")
+]
+
+fn _anneau(r part i) = "<circle class=\"piste\" cx=\"50\" cy=\"50\" r=\"{r}\"/><circle class=\"part\" style=\"--part:{part};--i:{i}\" pathLength=\"100\" cx=\"50\" cy=\"50\" r=\"{r}\"/>"
+
+fn _processus() = [
+  raw("<svg class=\"anneaux\" viewBox=\"0 0 100 100\" fill=\"none\">{_anneau(44 62 0)}{_anneau(33 78 1)}{_anneau(22 84 2)}</svg>")
+  p({class: "c-centre"} "9:41")
+]
+
+# Les colonnes d'une horloge binaire : 09:41:36, un chiffre par colonne.
+fn _bits(chiffre) = [8 4 2 1].map(fn(b) = h("i" {class: if (chiffre // b) % 2 == 1 then "on" else "off"}))
+
+fn _binaire() = [
+  div({class: "bits"} [0 9 4 1].map(fn(c) = div(_bits(c))) + [div({class: "bits-s"} _bits(3)) div({class: "bits-u"} _bits(6))])
+  p({class: "c-petit"} "09:41:36")
+]
+
+fn _sonar() = [
+  div({class: "sonar"} [h("i" {class: "balai"}) h("b" {class: "echo1"}) h("b" {class: "echo2"}) h("b" {class: "echo3"})])
+  p({class: "c-petit"} "14:00")
+]
+
+fn _aiguilles() = [
+  div({class: "analogique"} [
+    ..((0..11).map(fn(i) = h("b" {class: if i % 3 == 0 then "gros" else "" style: {"--i": i}})))
+    h("i" {class: "a-heure"})
+    h("i" {class: "a-minute"})
+    h("i" {class: "a-seconde"})
+  ])
+]
+
+fn _charge() = [
+  p({class: "c-heure c-moyen"} "09:41")
+  div({class: "graphe"} div((0..47).map(fn(i) = h("i" {style: {"--v": round(0.5 + 0.32 * sin((i % 24) * pi / 6) + 0.16 * sin((i % 24) * pi / 2) 2)}}))))
+  p({class: "c-petit"} "0.42 0.19 0.84")
+]
+
+_cadrans = [["login" _login()] ["processus" _processus()] ["binaire" _binaire()] ["sonar" _sonar()] ["aiguilles" _aiguilles()] ["charge" _charge()]]
+
+fn montres(textes) = ul({class: "montres"} zip(_cadrans textes).enumerate.map(fn([i [[cle dessin] [nom quoi]]]) = li({class: "montre-place" style: {"--i": i}} [
+  div({class: "montre" "aria-hidden": "true"} [
+    h("i" {class: "bracelet haut"})
+    h("i" {class: "bracelet bas"})
+    h("i" {class: "couronne"})
+    div({class: "boitier"} div({class: "cadran cadran-{cle}"} dessin))
+  ])
+  h3(nom)
+  p(quoi)
+])))
